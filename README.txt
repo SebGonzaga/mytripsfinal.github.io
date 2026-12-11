@@ -33,3 +33,12 @@ download them and change the paths before going live.
 FORMS
   The contact, tour booking, visa and service forms open the visitor's email
   app (mailto). To receive real submissions, connect a form service or backend.
+
+
+DESIGN UPGRADE (new files)
+  polish.css   design layer loaded last on every page (page banner, speed-dial, form kit, tour/visa/services/contact styles)
+  polish.js    scroll progress bar, contact speed-dial (call / WhatsApp / email / Facebook), call-to-action band, working home search panel
+  fx.js        shared inquiry-form kit (floating labels, chips, steppers, email + WhatsApp send, boarding-pass confirmation)
+               -> WhatsApp number is set at the top of fx.js (FX.cfg.wa = 639999954234). Change it if your WhatsApp number differs.
+  service-data.js now also holds SERVICE_FORMS: the lead line, "include in your inquiry" list and form fields for each service.
+  The Requirements block on a services page only shows when that service has its own content (Passport Assistance does).

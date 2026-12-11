@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="about.css">
 <link rel="stylesheet" href="tour.css">
 <link rel="stylesheet" href="visa.css">
+<link rel="stylesheet" href="polish.css">
 </head>
 <body>
 
@@ -40,27 +41,35 @@
 <main class="t-wrap" id="main">
   <div class="t-grid">
     <article class="t-body">
-      <div class="v-img reveal" id="sImg"><i class="fa-solid"></i></div>
-      <h1 id="sTitle"></h1>
-      <section class="v-sp" id="sBody">
-        <h4>SPECIAL REQUIREMENTS</h4>
-        <div id="sSpecial"></div>
-        <div id="sExtra"></div>
+      <div class="sv-hero reveal" id="sHero">
+        <div class="bgi" id="sImg"></div><i class="big fa-solid"></i>
+        <div class="cap"><span class="t-pill"><i class="fa-solid fa-concierge-bell"></i> Other services</span><h1 id="sTitle"></h1><p id="sLead"></p></div>
+      </div>
+      <div class="sv-switch" id="sSwitch" aria-label="All services"></div>
+
+      <section class="sv-sec"><h2>How it works</h2><p>A simple path from your first message to your trip.</p><div class="sv-steps" id="sSteps"></div></section>
+      <section class="sv-sec"><h2>Include in your inquiry</h2><p>The more we know, the faster we can help.</p><ul class="sv-tips" id="sTips"></ul></section>
+      <section class="sv-sec" id="sReq" hidden>
+        <details class="sv-req"><summary>Requirements &amp; notes <i class="fa-solid fa-chevron-down"></i></summary>
+          <div class="v-sp" id="sBody"><h4>SPECIAL REQUIREMENTS</h4><div id="sSpecial"></div><div id="sExtra"></div></div></details>
       </section>
+      <section class="sv-sec"><h2>More services</h2><div class="sv-all" id="sAll"></div></section>
     </article>
 
     <aside class="v-side">
-      <form class="inq reveal" id="sf" novalidate>
-        <h3>Inquiry Form</h3>
-        <p class="sm2">Complete form for complaints or service inquiries; expect prompt response via phone/email.</p>
-        <div class="fld"><label for="sn">Full Name <em>*</em></label><input id="sn" placeholder="Enter your full name"></div>
-        <div class="fld"><label for="se">Email Address <em>*</em></label><input id="se" type="email" placeholder="Enter your email address"></div>
-        <div class="fld"><label for="sp">Phone Number <em>*</em></label><input id="sp" type="tel" placeholder="Enter your phone number"></div>
-        <div class="fld" id="sxWrap" hidden><label for="sx"><span id="sxLabel"></span> <em>*</em></label><select id="sx"><option value="">—Please choose an option—</option></select></div>
-        <div class="fld"><label for="sr">Special Request <em>*</em></label><textarea id="sr" rows="7"></textarea></div>
-        <button class="btn" type="submit">Submit Now</button>
-        <p class="note" id="sNote"></p>
-      </form>
+      <div class="inq fx-card reveal" id="sq">
+        <h3><i class="fa-solid fa-paper-plane"></i> Inquiry Form</h3>
+        <p class="sm2">Share a few details and we will reply by phone or email.</p>
+        <form id="sf" novalidate>
+          <div id="sFields"></div>
+          <div class="fx-send">
+            <button class="fx-btn" type="button" data-via="mail"><i class="fa-solid fa-paper-plane"></i> Submit by email</button>
+            <div class="fx-or">or</div>
+            <button class="fx-btn wa" type="button" data-via="wa"><i class="fa-brands fa-whatsapp"></i> Ask on WhatsApp</button>
+          </div>
+          <p class="fx-micro"><i class="fa-solid fa-lock"></i> This opens a ready-made message in your app.</p>
+        </form>
+      </div>
     </aside>
   </div>
 </main>
@@ -82,6 +91,8 @@
 <script src="visa-data.js"></script>
 <script src="service-data.js"></script>
 <script src="menu.js"></script>
+<script src="fx.js"></script>
 <script src="services.js"></script>
+<script src="polish.js"></script>
 </body>
 </html>

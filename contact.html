@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="about.css">
 <link rel="stylesheet" href="contact.css">
+<link rel="stylesheet" href="polish.css">
 </head>
 <body>
 
@@ -49,20 +50,23 @@
     <div id="cards"></div>
   </div>
 
-  <div class="c-form reveal">
-    <h2>Reach Us Anytime</h2>
-    <form id="cf" novalidate>
-      <div class="f"><label for="n">Name*</label><input id="n" name="name" placeholder="Your full name" required></div>
-      <div class="row">
-        <div class="f"><label for="p">Phone*</label><input id="p" name="phone" type="tel" placeholder="Phone Number" required></div>
-        <div class="f"><label for="e">Email*</label><input id="e" name="email" type="email" placeholder="Email Us...." required></div>
-      </div>
-      <div class="f"><label>What do you need?</label>
-        <div class="topics" id="topics"><button type="button" class="on">Tour Package</button><button type="button">Visa</button><button type="button">Hotel</button><button type="button">Flights</button><button type="button">Van &amp; Bus</button><button type="button">Other</button></div></div>
-      <div class="f"><label for="m">Write Your Message*</label><textarea id="m" name="msg" rows="6" placeholder="What’s on your mind" required></textarea><small id="cnt">0 / 500</small></div>
-      <button class="btn" id="sub" type="submit">Submit Now <i class="fa-solid fa-paper-plane"></i></button>
-    </form>
-    <div class="ok" id="ok"><div class="tick"><i class="fa-solid fa-check"></i></div><h3>Almost there!</h3><p>Your email app should have opened with your message ready to send. If it didn’t, email us directly at <b id="okMail"></b>.</p><button class="btn" id="again">Send another message</button></div>
+  <div class="c-form fx-card reveal" id="cq">
+    <div class="cf-head"><h2>Reach Us Anytime</h2><p>Pick what you need, add a few details and send it by email or WhatsApp.</p></div>
+    <div class="cf-body">
+      <form id="cf" novalidate>
+        <div class="cf-step"><b>1</b> What do you need?</div>
+        <div id="cTopic"></div>
+        <div class="cf-ctx" id="cCtx"></div>
+        <div class="cf-step"><b>2</b> Your details</div>
+        <div id="cMain"></div>
+        <div class="fx-send">
+          <button class="fx-btn" type="button" data-via="mail"><i class="fa-solid fa-paper-plane"></i> Send by email</button>
+          <div class="fx-or">or</div>
+          <button class="fx-btn wa" type="button" data-via="wa"><i class="fa-brands fa-whatsapp"></i> Send on WhatsApp</button>
+        </div>
+        <p class="fx-micro"><i class="fa-solid fa-lock"></i> This opens a ready-made message in your app. Nothing is sent until you press send there.</p>
+      </form>
+    </div>
   </div>
 </section>
 
@@ -84,9 +88,11 @@
     <span>©Copyright 2024 MYTRIPS Travel and Tours</span></div>
 </footer>
 
+<script src="fx.js"></script>
 <script src="contact.js"></script>
 <script src="tours-data.js"></script>
 <script src="visa-data.js"></script>
 <script src="menu.js"></script>
+<script src="polish.js"></script>
 </body>
 </html>

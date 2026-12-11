@@ -47,39 +47,67 @@ function showBranch(i) {
 $$('#tabs button').forEach(t => t.onclick = () => showBranch(+t.dataset.b));
 showBranch(0);
 
-/* ---------- FORM ---------- */
-let topic = 'Tour Package';
-$$('#topics button').forEach(b => b.onclick = () => {
-  topic = b.textContent.trim();
-  $$('#topics button').forEach(x => x.classList.toggle('on', x === b));
-});
-$('#m').addEventListener('input', e => {
-  if (e.target.value.length > 500) e.target.value = e.target.value.slice(0, 500);
-  $('#cnt').textContent = e.target.value.length + ' / 500';
-});
-const rules = {
-  n: v => v.trim().length >= 2 || 'Enter your name',
-  p: v => v.replace(/\D/g, '').length >= 7 || 'Enter a valid number',
-  e: v => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v) || 'Enter a valid email',
-  m: v => v.trim().length >= 5 || 'Write a short message'
+/* ---------- FORM (FX kit) ---------- */
+const TOPICS = [['Tour Package', 'fa-umbrella-beach'], ['Visa', 'fa-passport'], ['Hotel', 'fa-hotel'], ['Flights', 'fa-plane-departure'], ['Van & Bus', 'fa-van-shuttle'], ['Other', 'fa-comment-dots']];
+const CTX = {
+  'Tour Package': [
+    { name: 'dest', label: 'Where to?', type: 'text', icon: 'fa-map-location-dot', req: true },
+    { name: 'depart', label: 'Travel date', type: 'date', icon: 'fa-calendar-days', half: true },
+    { name: 'pax', label: 'Travelers', type: 'step', icon: 'fa-users', min: 1, max: 80, value: 2, half: true }
+  ],
+  Visa: [
+    { name: 'dest', label: 'Visa for which country?', type: 'text', icon: 'fa-passport', req: true },
+    { name: 'depart', label: 'Travel date', type: 'date', icon: 'fa-calendar-days', half: true },
+    { name: 'pax', label: 'Applicants', type: 'step', icon: 'fa-users', min: 1, max: 30, value: 1, half: true }
+  ],
+  Hotel: [
+    { name: 'dest', label: 'City or destination', type: 'text', icon: 'fa-location-dot', req: true },
+    { name: 'depart', label: 'Check-in', type: 'date', icon: 'fa-calendar-days', half: true },
+    { name: 'ret', label: 'Check-out', type: 'date', icon: 'fa-calendar-check', half: true, after: 'depart' },
+    { name: 'pax', label: 'Guests', type: 'step', icon: 'fa-user-group', min: 1, max: 50, value: 2 }
+  ],
+  Flights: [
+    { name: 'from', label: 'From', type: 'text', icon: 'fa-plane-departure', req: true, half: true },
+    { name: 'dest', label: 'To', type: 'text', icon: 'fa-plane-arrival', req: true, half: true },
+    { name: 'depart', label: 'Depart', type: 'date', icon: 'fa-calendar-days', half: true },
+    { name: 'ret', label: 'Return', type: 'date', icon: 'fa-calendar-check', half: true, after: 'depart' },
+    { name: 'pax', label: 'Passengers', type: 'step', icon: 'fa-users', min: 1, max: 50, value: 1 }
+  ],
+  'Van & Bus': [
+    { name: 'from', label: 'Pick-up place', type: 'text', icon: 'fa-location-dot', req: true, half: true },
+    { name: 'dest', label: 'Destination', type: 'text', icon: 'fa-flag-checkered', req: true, half: true },
+    { name: 'depart', label: 'Date', type: 'date', icon: 'fa-calendar-days', half: true },
+    { name: 'pax', label: 'Passengers', type: 'step', icon: 'fa-users', min: 1, max: 80, value: 10, half: true }
+  ],
+  Other: [{ name: 'about', label: 'What can we help with?', type: 'text', icon: 'fa-circle-question', req: true }]
 };
-$('#cf').addEventListener('submit', ev => {
-  ev.preventDefault();
-  let ok = true;
-  Object.entries(rules).forEach(([id, fn]) => {
-    const el = $('#' + id), wrap = el.closest('.f'), r = fn(el.value);
-    wrap.classList.remove('err'); void wrap.offsetWidth;
-    if (r !== true) { wrap.classList.add('err'); wrap.dataset.e = r; ok = false; }
-  });
-  if (!ok) return;
-  const to = MAIL[topic] + '@mytripstravelandtours.com';
-  const body = `Name: ${$('#n').value}\nPhone: ${$('#p').value}\nEmail: ${$('#e').value}\nInterested in: ${topic}\n\n${$('#m').value}`;
-  location.href = `mailto:${to}?subject=${encodeURIComponent('Website inquiry – ' + topic)}&body=${encodeURIComponent(body)}`;
-  $('#okMail').textContent = to;
-  $('#ok').classList.add('on');
+const topicField = { name: 'topic', label: 'Topic', type: 'chips', value: 'Tour Package', options: TOPICS, req: true };
+const mainFields = [
+  { name: 'name', label: 'Your full name', type: 'text', req: true, icon: 'fa-user-pen', ac: 'name' },
+  { name: 'phone', label: 'Phone', type: 'tel', req: true, icon: 'fa-phone', half: true, ac: 'tel' },
+  { name: 'email', label: 'Email', type: 'email', req: true, icon: 'fa-envelope', half: true, ac: 'email' },
+  { name: 'reach', label: 'Best way to reach you', type: 'chips', options: [['Email', 'fa-envelope'], ['Phone call', 'fa-phone'], ['WhatsApp', 'fa-whatsapp'], ['Any', 'fa-hand-peace']] },
+  { name: 'branch', label: 'Nearest branch', type: 'chips', options: ['Batangas', 'Laoag', 'No preference'] },
+  { name: 'msg', label: 'Write your message', type: 'textarea', rows: 4, max: 500 }
+];
+/* one shared array that FX.form reads; topic fields get swapped in place */
+const fields = [topicField, ...CTX['Tour Package'], ...mainFields];
+$('#cTopic').innerHTML = FX.render([topicField]);
+$('#cTopic .fx-chips').classList.add('cf-topics');
+$('#cMain').innerHTML = FX.render(mainFields);
+const setTopic = t => {
+  fields.splice(1, fields.length - 1 - mainFields.length, ...CTX[t]);
+  $('#cCtx').innerHTML = FX.render(CTX[t]); FX.bind($('#cCtx'));
+};
+FX.form({
+  root: $('#cf'), fields, host: $('#cq'),
+  to: l => MAIL[(l[0] || {}).v || 'Other'] + '@mytripstravelandtours.com',
+  subject: l => `Website inquiry – ${l[0].v}`,
+  intro: l => [`Interested in: ${l[0].v}`], skip: ['topic'],
+  summary: l => [['Topic', l[0].v]], rows: ['dest', 'depart', 'pax']
 });
-$('#cf').addEventListener('input', e => e.target.closest('.f')?.classList.remove('err'));
-$('#again').onclick = () => { $('#ok').classList.remove('on'); $('#cf').reset(); $('#cnt').textContent = '0 / 500'; };
+$('#cf').addEventListener('change', e => { if (e.target.name === 'topic') setTopic(e.target.value); });
+setTopic('Tour Package');
 
 /* ---------- HEADER + MENU ---------- */
 addEventListener('scroll', () => $('#header').classList.toggle('stuck', scrollY > 30), { passive: true });

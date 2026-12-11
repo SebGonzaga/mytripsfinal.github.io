@@ -37,41 +37,81 @@ if (!T) {
   const fit = a => { const b = $('.acc-b', a); b.style.maxHeight = a.classList.contains('open') ? b.scrollHeight + 'px' : 0; };
   $$('.acc').forEach(a => { fit(a); $('.acc-h', a).onclick = () => { a.classList.toggle('open'); fit(a); }; });
 
-  /* booking widget */
-  const d = new Date(), iso = d.toISOString().slice(0, 10);
-  $('#bDate').min = $('#bDate').value = iso;
-  $('#bTime').innerHTML = Array.from({ length: 15 }, (_, i) => `<option>${String(i + 6).padStart(2, '0')}:00</option>`).join('');
-  const q = { a: 1, c: 0 };
-  const pad = n => String(n).padStart(2, '0');
-  const total = () => q.a * T.price + q.c * T.child;
-  function calc() {
-    $('#nA').textContent = pad(q.a); $('#nC').textContent = pad(q.c);
-    $('#sum').innerHTML = `<div><span>${money(T.price)} <em>×</em> ${q.a}<small>ADULT · PRICE × QTY</small></span><span>${money(q.a * T.price)}</span></div>` +
-      (q.c ? `<div><span>${money(T.child)} <em>×</em> ${q.c}<small>CHILD · PRICE × QTY</small></span><span>${money(q.c * T.child)}</span></div>` : '');
-    const t = $('#tot'); t.textContent = money(total()); t.classList.remove('bump'); void t.offsetWidth; t.classList.add('bump');
+  /* ---------- booking card (FX form kit) ---------- */
+  const PILL = { dom: ['fa-umbrella-beach', 'Domestic tour'], int: ['fa-earth-asia', 'International tour'], gi: ['fa-people-group', 'Group departure · International'], gl: ['fa-people-group', 'Group departure · Local'] }[T.region] || ['fa-compass', 'Tour package'];
+  $('#tPill').innerHTML = `<i class="fa-solid ${PILL[0]}"></i> ${PILL[1]}`;
+  $('#bkPrice').textContent = money(T.price);
+
+  const times = Array.from({ length: 15 }, (_, i) => `${String(i + 6).padStart(2, '0')}:00`);
+  const f1 = [
+    { name: 'date', label: 'Travel date', type: 'date', req: true, icon: 'fa-calendar-days', half: true },
+    { name: 'time', label: 'Preferred time', type: 'select', icon: 'fa-clock', options: times, placeholder: 'Any time', half: true },
+    { name: 'tz', label: 'Timezone', type: 'select', icon: 'fa-globe', options: ['Asia/Manila (GMT+08:00)', 'Asia/Singapore (GMT+08:00)', 'Asia/Tokyo (GMT+09:00)'], placeholder: 'Asia/Manila (GMT+08:00)' },
+    { name: 'adults', label: 'Adults', type: 'step', icon: 'fa-user', min: 1, max: T.max, value: 1, half: true },
+    { name: 'children', label: 'Children', type: 'step', icon: 'fa-child-reaching', min: 0, max: T.max, value: 0, half: true },
+    { name: 'name', label: 'Your name', type: 'text', req: true, icon: 'fa-user-pen', ac: 'name' },
+    { name: 'phone', label: 'Phone number', type: 'tel', req: true, icon: 'fa-phone', half: true, ac: 'tel' },
+    { name: 'email', label: 'Email', type: 'email', icon: 'fa-envelope', half: true, ac: 'email' },
+    { name: 'note', label: 'Anything we should know? (optional)', type: 'textarea', rows: 3, max: 300 }
+  ];
+  const f2 = [
+    { name: 'name', label: 'Your name', type: 'text', req: true, icon: 'fa-user-pen', ac: 'name' },
+    { name: 'phone', label: 'Phone number', type: 'tel', req: true, icon: 'fa-phone', half: true, ac: 'tel' },
+    { name: 'email', label: 'Email', type: 'email', req: true, icon: 'fa-envelope', half: true, ac: 'email' },
+    { name: 'topics', label: 'What would you like to know?', type: 'multi', options: [['Availability', 'fa-calendar-check'], ['Inclusions', 'fa-list-check'], ['Custom itinerary', 'fa-route'], ['Group booking', 'fa-people-group'], ['Payment options', 'fa-credit-card']] },
+    { name: 'message', label: 'Your message / questions', type: 'textarea', rows: 4, max: 500 }
+  ];
+  $('#f1').innerHTML = FX.render(f1); $('#f2').innerHTML = FX.render(f2);
+
+  const root1 = $('#p1'), root2 = $('#p2'), host = $('#bkBody');
+  const qty = () => ({ a: +root1.querySelector('[name=adults]').value, c: +root1.querySelector('[name=children]').value });
+  const total = () => { const q = qty(); return q.a * T.price + q.c * T.child; };
+  function receipt(bump) {
+    const q = qty();
+    $('#rc').innerHTML = `<div class="rw"><span>${money(T.price)} <em>×</em> ${q.a}<small>ADULT · PRICE × QTY</small></span><span>${money(q.a * T.price)}</span></div>` +
+      (q.c ? `<div class="rw"><span>${money(T.child)} <em>×</em> ${q.c}<small>CHILD · PRICE × QTY</small></span><span>${money(q.c * T.child)}</span></div>` : '') +
+      `<div class="tt"><span>Estimated total</span><b>${money(total())}</b></div>`;
+    if (bump) { const t = $('#rc .tt b'); t.classList.add('bump'); }
   }
-  $$('.ctr button').forEach(b => b.onclick = () => {
-    const k = b.dataset.c; q[k] = Math.max(k === 'a' ? 1 : 0, Math.min(T.max, q[k] + +b.dataset.d)); calc();
-  });
-  calc();
-  $$('.bt button').forEach(b => b.onclick = () => {
-    $$('.bt button').forEach(x => x.classList.toggle('on', x === b));
+  root1.addEventListener('change', e => { if (e.target.closest('.fx-step')) receipt(true); });
+  receipt();
+
+  /* tabs with sliding thumb */
+  $$('#bkTabs button').forEach((b, i) => b.onclick = () => {
+    $('#bkTabs').dataset.i = i;
+    $$('#bkTabs button').forEach(x => x.classList.toggle('on', x === b));
     $$('.panel').forEach(p => p.classList.toggle('on', p.id === b.dataset.p));
-    $('#note').textContent = '';
   });
-  const send = (subject, body) => { location.href = `mailto:bookings@mytripstravelandtours.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`; };
-  $('#bookNow').onclick = () => {
-    send(`Booking request – ${T.name}`, `Tour: ${T.name}\nDate: ${$('#bDate').value}\nTime: ${$('#bTime').value} (${$('#bTz').value})\nAdults: ${q.a}\nChildren: ${q.c}\nTotal: ${money(total())}\n\nName:\nPhone:\n`);
-    $('#note').textContent = 'Your email app should open with the booking details ready to send.';
+
+  FX.form({
+    root: root1, fields: f1, host, to: () => 'bookings@mytripstravelandtours.com',
+    subject: () => `Booking request – ${T.name}`,
+    intro: () => [`Tour: ${T.name}`, `Estimated total: ${money(total())} (${money(T.price)} per adult)`],
+    summary: () => [['Tour', T.place], ['Estimated total', money(total())]], rows: ['date', 'adults', 'children']
+  });
+  FX.form({
+    root: root2, fields: f2, host, to: () => 'bookings@mytripstravelandtours.com',
+    subject: () => `Inquiry – ${T.name}`,
+    intro: () => [`Tour: ${T.name}`],
+    summary: () => [['Tour', T.place]], rows: ['topics']
+  });
+
+  /* sticky section nav with scroll-spy */
+  const links = $$('#tNav a');
+  const spy = () => {
+    let cur = links[0];
+    links.forEach(a => { const el = $(a.getAttribute('href')); if (el && el.getBoundingClientRect().top < 220) cur = a; });
+    links.forEach(a => a.classList.toggle('on', a === cur));
   };
-  $('#p2').addEventListener('submit', e => {
-    e.preventDefault();
-    const ok = [['qn', v => v.trim().length > 1], ['qp', v => v.replace(/\D/g, '').length >= 7], ['qe', v => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)]]
-      .map(([id, fn]) => { const w = $('#' + id).parentElement; w.classList.remove('err'); void w.offsetWidth; const r = fn($('#' + id).value); if (!r) w.classList.add('err'); return r; }).every(Boolean);
-    if (!ok) return;
-    send(`Inquiry – ${T.name}`, `Tour: ${T.name}\nName: ${$('#qn').value}\nPhone: ${$('#qp').value}\nEmail: ${$('#qe').value}\n\n${$('#qm').value}`);
-    $('#note').textContent = 'Your email app should open with your inquiry ready to send.';
-  });
+  addEventListener('scroll', spy, { passive: true });
+  links.forEach(a => a.addEventListener('click', e => { e.preventDefault(); $(a.getAttribute('href')).scrollIntoView({ behavior: 'smooth' }); }));
+
+  /* related tours (same type, real data) */
+  const rel = Object.values(TOURS).filter(t => t.region === T.region && t.slug !== T.slug).sort((a, b) => (b.images[0].startsWith('http') ? 1 : 0) - (a.images[0].startsWith('http') ? 1 : 0)).slice(0, 3);
+  if (rel.length) {
+    $('#related').hidden = false;
+    $('#relGrid').innerHTML = rel.map((t, i) => `<a class="rel" href="tour.html?t=${t.slug}" style="--c1:${cols[i + 1][0]};--c2:${cols[i + 1][1]}">${t.images[0] ? `<img loading="lazy" src="${t.images[0]}" alt="${t.place}" onerror="this.remove()">` : ''}<div><b>${t.place}</b><small>From ${money(t.price)} · ${t.nights} nights / ${t.nights + 1} days</small></div></a>`).join('');
+  }
 }
 
 /* ---------- HEADER + MENU + REVEAL ---------- */

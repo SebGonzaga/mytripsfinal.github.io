@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="about.css">
 <link rel="stylesheet" href="tour.css">
+<link rel="stylesheet" href="polish.css">
 </head>
 <body>
 
@@ -41,49 +42,63 @@
 
   <div class="t-grid">
     <article class="t-body">
+      <span class="t-pill" id="tPill"><i class="fa-solid fa-compass"></i> Tour package</span>
       <h1 id="tTitle"></h1>
       <div class="t-price"><b id="tPrice"></b><span>/</span><small>Person</small></div>
       <div class="t-meta" id="tMeta"></div>
       <p class="t-intro" id="tIntro"></p>
 
-      <h3>Included and Excluded</h3>
+      <nav class="t-nav" id="tNav">
+        <a href="#sInc" class="on">What’s included</a><a href="#sHl">Highlights</a><a href="#sItin">Itinerary</a>
+      </nav>
+
+      <h3 id="sInc">Included and Excluded</h3>
       <div class="inex"><ul id="inc" class="yes"></ul><ul id="exc" class="no"></ul></div>
 
-      <h3>Highlights of the Tour</h3>
+      <h3 id="sHl">Highlights of the Tour</h3>
       <ul class="hl" id="hl"></ul>
 
-      <h3>Itinerary</h3>
+      <h3 id="sItin">Itinerary</h3>
       <div class="itin" id="itin"></div>
     </article>
 
     <aside class="book" id="book">
-      <h3>Book Your Tour</h3>
-      <p class="sm">Reserve your ideal trip early for a hassle-free trip; secure comfort and convenience!</p>
-      <div class="bt"><button class="on" data-p="p1">Online Booking</button><button data-p="p2">Inquiry Form</button></div>
-
-      <div class="panel on" id="p1">
-        <label class="bl">Select Booking Date:</label>
-        <div class="fld"><input type="date" id="bDate"></div>
-        <div class="fld"><select id="bTz"><option>Asia/Manila (GMT+08:00)</option><option>Asia/Singapore (GMT+08:00)</option><option>Asia/Tokyo (GMT+09:00)</option></select></div>
-        <div class="fld"><select id="bTime"></select></div>
-        <div class="ctr"><span>Adult</span><div><button data-c="a" data-d="-1" type="button"><i class="fa-solid fa-minus"></i></button><b id="nA">01</b><button data-c="a" data-d="1" type="button"><i class="fa-solid fa-plus"></i></button></div></div>
-        <div class="ctr"><span>Children</span><div><button data-c="c" data-d="-1" type="button"><i class="fa-solid fa-minus"></i></button><b id="nC">00</b><button data-c="c" data-d="1" type="button"><i class="fa-solid fa-plus"></i></button></div></div>
-        <div class="sum" id="sum"></div>
-        <div class="tot">Total Price: <b id="tot"></b></div>
-        <button class="btn wide" id="bookNow">Book Now</button>
+      <div class="bk-head">
+        <small>Starting from</small>
+        <div><b id="bkPrice"></b><span class="pp">/ person</span></div>
+        <span class="bk-tag"><i class="fa-solid fa-shield-heart"></i> No payment on this page</span>
       </div>
+      <div class="bk-body fx-card" id="bkBody">
+        <div class="fx-tabs" id="bkTabs" data-i="0">
+          <span class="fx-thumb"></span>
+          <button type="button" class="on" data-p="p1"><i class="fa-regular fa-calendar-check"></i>Book online</button>
+          <button type="button" data-p="p2"><i class="fa-regular fa-comments"></i>Ask a question</button>
+        </div>
 
-      <form class="panel" id="p2" novalidate>
-        <div class="fld"><input id="qn" placeholder="Your name*"></div>
-        <div class="fld"><input id="qp" type="tel" placeholder="Phone number*"></div>
-        <div class="fld"><input id="qe" type="email" placeholder="Email*"></div>
-        <div class="fld"><textarea id="qm" rows="5" placeholder="Your message / questions"></textarea></div>
-        <button class="btn wide" type="submit">Send Inquiry</button>
-      </form>
-      <p class="note" id="note"></p>
+        <form class="panel on" id="p1" novalidate>
+          <div id="f1"></div>
+          <div class="receipt" id="rc"></div>
+          <div class="fx-send">
+            <button class="fx-btn" type="button" data-via="mail"><i class="fa-solid fa-paper-plane"></i> Reserve by email</button>
+            <div class="fx-or">or</div>
+            <button class="fx-btn wa" type="button" data-via="wa"><i class="fa-brands fa-whatsapp"></i> Reserve on WhatsApp</button>
+          </div>
+        </form>
+
+        <form class="panel" id="p2" novalidate>
+          <div id="f2"></div>
+          <div class="fx-send">
+            <button class="fx-btn" type="button" data-via="mail"><i class="fa-solid fa-paper-plane"></i> Send inquiry</button>
+            <div class="fx-or">or</div>
+            <button class="fx-btn wa" type="button" data-via="wa"><i class="fa-brands fa-whatsapp"></i> Ask on WhatsApp</button>
+          </div>
+        </form>
+        <p class="fx-micro"><i class="fa-solid fa-lock"></i> Reserving only opens a ready-made message. Our team confirms the details with you.</p>
+      </div>
     </aside>
   </div>
 </main>
+<section class="related" id="related" hidden><h2>You may also like</h2><div class="rel-grid" id="relGrid"></div></section>
 
 <footer id="contact">
   <div class="f-grid">
@@ -98,9 +113,11 @@
     <span>©Copyright 2024 MYTRIPS Travel and Tours</span></div>
 </footer>
 
+<script src="fx.js"></script>
 <script src="tours-data.js"></script>
 <script src="tour.js"></script>
 <script src="visa-data.js"></script>
 <script src="menu.js"></script>
+<script src="polish.js"></script>
 </body>
 </html>
