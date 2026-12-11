@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visa – MyTrips and Travel Tours</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Kaushan+Script&family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="about.css">
+<link rel="stylesheet" href="tour.css">
+<link rel="stylesheet" href="visa.css">
+</head>
+<body>
+
+<div class="topbar">
+  <a href="mailto:info@mytripstravelandtours.com"><i class="fa-solid fa-paper-plane"></i> info@mytripstravelandtours.com</a>
+  <span>EXPLORE, EXPERIENCE AND ENJOY! <a href="contact.html">Book Your Tour</a></span>
+  <div class="soc"><a href="#"><i class="fa-brands fa-facebook-f"></i></a><a href="#"><i class="fa-brands fa-youtube"></i></a><a href="#"><i class="fa-brands fa-linkedin-in"></i></a><a href="#"><i class="fa-brands fa-instagram"></i></a></div>
+</div>
+
+<header id="header">
+  <a class="logo" href="index.html"><img src="https://mytripstravelandtours.com/wp-content/uploads/2024/09/cropped-mttt-logo.png" alt="MyTrips Travel and Tours"></a>
+  <nav id="nav">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <div class="dd mega"><a href="index.html#tours">Tour Services+</a><div class="mm" data-groups="dom:Domestic Tours,int:International Tours"></div></div>
+    <div class="dd mega"><a href="index.html#spots">Group Departures+</a><div class="mm" data-groups="gi:International,gl:Local"></div></div>
+    <div class="dd mega"><a class="active" href="index.html#visa">Other Services+</a><div class="mm" data-groups="visa:Visa" data-links="[[&quot;Van &amp; Bus Rental&quot;, &quot;services.html?s=van-bus-rental&quot;], [&quot;Passport Assistance&quot;, &quot;services.html?s=passport-assistance&quot;], [&quot;Hotel Booking&quot;, &quot;services.html?s=hotel-booking&quot;], [&quot;Airline Ticketing Reservation&quot;, &quot;services.html?s=airline-ticketing-reservation&quot;], [&quot;Customized Tour Booking&quot;, &quot;services.html?s=customized-tour-booking&quot;], [&quot;Golf Tour&quot;, &quot;services.html?s=golf-tour&quot;], [&quot;Team Building / Company Outing&quot;, &quot;services.html?s=team-building-company-outing&quot;], [&quot;Additional Services&quot;, &quot;services.html?s=additional-services&quot;]]"></div></div>
+    <a href="media.html">Media</a>
+    <a href="contact.html">Contact Us</a>
+  </nav>
+  <a class="call" href="tel:09999954234"><i class="fa-solid fa-phone-volume"></i><span><small>To More Inquiry</small><b>0999 995 4234</b></span></a>
+  <button id="burger" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+</header>
+
+<div class="crumb"><div><a href="index.html">Home</a> <i class="fa-solid fa-arrow-right-long"></i> <span id="crumb">Visa</span></div></div>
+
+<main class="t-wrap" id="main">
+  <div class="t-grid">
+    <article class="t-body">
+      <div class="v-img reveal" id="vImg"><i class="fa-solid fa-passport"></i></div>
+      <h1 id="vTitle"></h1>
+      <p class="v-time"><b>Processing Time</b> <span id="vTime"></span></p>
+
+      <section class="v-docs reveal">
+        <h2>View Required Documents</h2>
+        <ul id="vDocs"></ul>
+      </section>
+
+      <section class="v-sp">
+        <h4>SPECIAL REQUIREMENTS</h4>
+        <div id="vSpecial"></div>
+        <h4>SPECIAL NOTES</h4><ul class="dots" id="vNotes"></ul>
+        <h4 class="nt">Notice</h4><ul class="dots" id="vNotice"></ul>
+      </section>
+    </article>
+
+    <aside class="v-side">
+      <div class="cost reveal"><h3>Cost Summary</h3><p><b id="vPrice"></b> / <span>Per Person</span></p></div>
+      <form class="inq reveal" id="vf" novalidate>
+        <h3>Inquiry Form</h3>
+        <p class="sm2">Complete form for complaints or service inquiries; expect prompt response via phone/email.</p>
+        <div class="fld"><label for="vn">Full Name <em>*</em></label><input id="vn" placeholder="Enter your full name"></div>
+        <div class="fld"><label for="ve">Email Address <em>*</em></label><input id="ve" type="email" placeholder="Enter your email address"></div>
+        <div class="fld"><label for="vp">Phone Number <em>*</em></label><input id="vp" type="tel" placeholder="Enter your phone number"></div>
+        <div class="fld"><label for="vr">Write Your Requirement<em>*</em></label><textarea id="vr" rows="6"></textarea></div>
+        <p class="up">Upload all required documents on our email id: <a href="mailto:info@mytripstravelandtours.com">info@mytripstravelandtours.com</a></p>
+        <button class="btn" type="submit">Submit Now</button>
+        <p class="note" id="vNote"></p>
+      </form>
+    </aside>
+  </div>
+</main>
+
+<footer id="contact">
+  <div class="f-grid">
+    <div><img class="f-logo" src="https://mytripstravelandtours.com/wp-content/uploads/2024/09/cropped-mttt-logo.png" alt="MyTrips"><a class="btn" href="index.html#tours">Book A Tour</a><h4>We Are Here</h4><h4>Payment Partner</h4><div class="pay"><i>VISA</i><i>stripe</i><i>PayPal</i><i>Woo</i><i>Skrill</i></div></div>
+    <div><h3>Quick Link</h3><a href="about.html">About Us</a><a href="index.html#spots">Destinations</a><a href="index.html#tours">Tour Package</a><a href="index.html#tours">Domestic Tours</a><a href="index.html#intl">International Tours</a><a href="#">Private Tour</a><a href="#">Group Tour</a><a href="contact.html">Contact Us</a></div>
+    <div><h3><i class="fa-solid fa-phone"></i> Call Now</h3><p>0999 995 4234</p><p>0945 263 5596</p><p>0947 492 0391</p>
+      <h3 class="mt"><i class="fa-solid fa-location-dot"></i> Batangas Branch</h3><p>2nd Floor The Lifestyle Strip National Highway San Antonio, Santo Tomas, Batangas, Philippines, 4234 (Beside Southbox and upper floor of China Savings Bank)</p></div>
+    <div><h3><i class="fa-solid fa-paper-plane"></i> Send Mail</h3><p>info@mytripstravelandtours.com</p><p>bookings@mytripstravelandtours.com</p><p>visa@mytripstravelandtours.com</p>
+      <h3 class="mt"><i class="fa-solid fa-location-dot"></i> Laoag Branch</h3><p>Brgy 12 15 General Luna Avenue along Bacarra Rd, Laoag City, Ilocos Norte</p></div>
+  </div>
+  <div class="f-bar"><div class="soc"><a href="#"><i class="fa-brands fa-facebook-f"></i></a><a href="#"><i class="fa-brands fa-instagram"></i></a><a href="#"><i class="fa-brands fa-youtube"></i></a><a href="#"><i class="fa-brands fa-linkedin-in"></i></a><a href="#"><i class="fa-brands fa-tiktok"></i></a></div>
+    <span>©Copyright 2024 MYTRIPS Travel and Tours</span></div>
+</footer>
+
+<script src="tours-data.js"></script>
+<script src="visa-data.js"></script>
+<script src="menu.js"></script>
+<script src="visa.js"></script>
+</body>
+</html>

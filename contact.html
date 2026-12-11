@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact Us – MyTrips and Travel Tours</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Kaushan+Script&family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="about.css">
+<link rel="stylesheet" href="contact.css">
+</head>
+<body>
+
+<header id="header">
+  <a class="logo" href="index.html"><img src="https://mytripstravelandtours.com/wp-content/uploads/2024/09/cropped-mttt-logo.png" alt="MyTrips Travel and Tours"></a>
+  <nav id="nav">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <div class="dd mega"><a href="index.html#tours">Tour Services+</a><div class="mm" data-groups="dom:Domestic Tours,int:International Tours"></div></div>
+    <div class="dd mega"><a href="index.html#spots">Group Departures+</a><div class="mm" data-groups="gi:International,gl:Local"></div></div>
+    <div class="dd mega"><a href="index.html#visa">Other Services+</a><div class="mm" data-groups="visa:Visa" data-links="[[&quot;Van &amp; Bus Rental&quot;, &quot;services.html?s=van-bus-rental&quot;], [&quot;Passport Assistance&quot;, &quot;services.html?s=passport-assistance&quot;], [&quot;Hotel Booking&quot;, &quot;services.html?s=hotel-booking&quot;], [&quot;Airline Ticketing Reservation&quot;, &quot;services.html?s=airline-ticketing-reservation&quot;], [&quot;Customized Tour Booking&quot;, &quot;services.html?s=customized-tour-booking&quot;], [&quot;Golf Tour&quot;, &quot;services.html?s=golf-tour&quot;], [&quot;Team Building / Company Outing&quot;, &quot;services.html?s=team-building-company-outing&quot;], [&quot;Additional Services&quot;, &quot;services.html?s=additional-services&quot;]]"></div></div>
+    <a href="media.html">Media</a>
+    <a class="active" href="contact.html">Contact Us</a>
+  </nav>
+  <a class="call" href="tel:09999954234"><i class="fa-solid fa-phone-volume"></i><span><small>To More Inquiry</small><b>0999 995 4234</b></span></a>
+  <button id="burger" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+</header>
+
+<div class="crumb"><div><a href="index.html">Home</a> <i class="fa-solid fa-arrow-right-long"></i> <span>Contact Us</span></div></div>
+
+<section class="c-hero">
+  <i class="fa-solid fa-plane p1"></i><i class="fa-solid fa-location-dot p2"></i><i class="fa-solid fa-umbrella-beach p3"></i>
+  <div class="center reveal"><span class="script">Get in touch</span><h2>Let’s plan your next trip</h2>
+    <p>Pick a branch, send us a message, or reach us on any channel below.</p></div>
+  <div class="channels reveal">
+    <a href="tel:09999954234"><i class="fa-solid fa-phone"></i>Call us</a>
+    <a href="mailto:bookings@mytripstravelandtours.com"><i class="fa-solid fa-envelope"></i>Email</a>
+    <a target="_blank" rel="noopener" href="https://www.facebook.com/mytripstravelandtroursph"><i class="fa-brands fa-facebook-f"></i>Facebook</a>
+    <a target="_blank" rel="noopener" href="https://www.youtube.com/channel/UCbKnOrd-qKfUw8gD0AgP_Hg"><i class="fa-brands fa-youtube"></i>YouTube</a>
+    <a target="_blank" rel="noopener" href="https://www.instagram.com/travelwithmeetz/"><i class="fa-brands fa-instagram"></i>Instagram</a>
+  </div>
+</section>
+
+<section class="c-main">
+  <div class="c-info reveal">
+    <div class="br-tabs" id="tabs"><button class="on" data-b="0"><i class="fa-solid fa-location-dot"></i> Batangas Branch</button><button data-b="1"><i class="fa-solid fa-location-dot"></i> Laoag Branch</button></div>
+    <div id="cards"></div>
+  </div>
+
+  <div class="c-form reveal">
+    <h2>Reach Us Anytime</h2>
+    <form id="cf" novalidate>
+      <div class="f"><label for="n">Name*</label><input id="n" name="name" placeholder="Your full name" required></div>
+      <div class="row">
+        <div class="f"><label for="p">Phone*</label><input id="p" name="phone" type="tel" placeholder="Phone Number" required></div>
+        <div class="f"><label for="e">Email*</label><input id="e" name="email" type="email" placeholder="Email Us...." required></div>
+      </div>
+      <div class="f"><label>What do you need?</label>
+        <div class="topics" id="topics"><button type="button" class="on">Tour Package</button><button type="button">Visa</button><button type="button">Hotel</button><button type="button">Flights</button><button type="button">Van &amp; Bus</button><button type="button">Other</button></div></div>
+      <div class="f"><label for="m">Write Your Message*</label><textarea id="m" name="msg" rows="6" placeholder="What’s on your mind" required></textarea><small id="cnt">0 / 500</small></div>
+      <button class="btn" id="sub" type="submit">Submit Now <i class="fa-solid fa-paper-plane"></i></button>
+    </form>
+    <div class="ok" id="ok"><div class="tick"><i class="fa-solid fa-check"></i></div><h3>Almost there!</h3><p>Your email app should have opened with your message ready to send. If it didn’t, email us directly at <b id="okMail"></b>.</p><button class="btn" id="again">Send another message</button></div>
+  </div>
+</section>
+
+<section class="c-map">
+  <div class="map-card" id="mapCard"></div>
+  <iframe id="map" title="Branch map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+</section>
+
+<footer id="contact">
+  <div class="f-grid">
+    <div><img class="f-logo" src="https://mytripstravelandtours.com/wp-content/uploads/2024/09/cropped-mttt-logo.png" alt="MyTrips"><a class="btn" href="index.html#tours">Book A Tour</a><h4>We Are Here</h4><h4>Payment Partner</h4><div class="pay"><i>VISA</i><i>stripe</i><i>PayPal</i><i>Woo</i><i>Skrill</i></div></div>
+    <div><h3>Quick Link</h3><a href="about.html">About Us</a><a href="index.html#spots">Destinations</a><a href="index.html#tours">Tour Package</a><a href="index.html#tours">Domestic Tours</a><a href="index.html#intl">International Tours</a><a href="#">Private Tour</a><a href="#">Group Tour</a><a href="contact.html">Contact Us</a></div>
+    <div><h3><i class="fa-solid fa-phone"></i> Call Now</h3><p>0999 995 4234</p><p>0945 263 5596</p><p>0947 492 0391</p>
+      <h3 class="mt"><i class="fa-solid fa-location-dot"></i> Batangas Branch</h3><p>2nd Floor The Lifestyle Strip National Highway San Antonio, Santo Tomas, Batangas, Philippines, 4234 (Beside Southbox and upper floor of China Savings Bank)</p></div>
+    <div><h3><i class="fa-solid fa-paper-plane"></i> Send Mail</h3><p>info@mytripstravelandtours.com</p><p>bookings@mytripstravelandtours.com</p><p>visa@mytripstravelandtours.com</p>
+      <h3 class="mt"><i class="fa-solid fa-location-dot"></i> Laoag Branch</h3><p>Brgy 12 15 General Luna Avenue along Bacarra Rd, Laoag City, Ilocos Norte</p></div>
+  </div>
+  <div class="f-bar"><div class="soc"><a href="#"><i class="fa-brands fa-facebook-f"></i></a><a href="#"><i class="fa-brands fa-instagram"></i></a><a href="#"><i class="fa-brands fa-youtube"></i></a><a href="#"><i class="fa-brands fa-linkedin-in"></i></a><a href="#"><i class="fa-brands fa-tiktok"></i></a></div>
+    <span>©Copyright 2024 MYTRIPS Travel and Tours</span></div>
+</footer>
+
+<script src="contact.js"></script>
+<script src="tours-data.js"></script>
+<script src="visa-data.js"></script>
+<script src="menu.js"></script>
+</body>
+</html>

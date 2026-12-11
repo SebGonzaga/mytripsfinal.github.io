@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MyTrips and Travel Tours – Explore, Experience, and Enjoy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Kaushan+Script&family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header id="header">
+  <a class="logo" href="#"><img src="https://mytripstravelandtours.com/wp-content/uploads/2024/09/cropped-mttt-logo.png" alt="MyTrips Travel and Tours"></a>
+  <nav id="nav">
+    <a class="active" href="#">Home</a>
+    <a href="about.html">About</a>
+    <div class="dd mega"><a href="index.html#tours">Tour Services+</a><div class="mm" data-groups="dom:Domestic Tours,int:International Tours"></div></div>
+    <div class="dd mega"><a href="#spots">Group Departures+</a><div class="mm" data-groups="gi:International,gl:Local"></div></div>
+    <div class="dd mega"><a href="#visa">Other Services+</a><div class="mm" data-groups="visa:Visa" data-links="[[&quot;Van &amp; Bus Rental&quot;, &quot;services.html?s=van-bus-rental&quot;], [&quot;Passport Assistance&quot;, &quot;services.html?s=passport-assistance&quot;], [&quot;Hotel Booking&quot;, &quot;services.html?s=hotel-booking&quot;], [&quot;Airline Ticketing Reservation&quot;, &quot;services.html?s=airline-ticketing-reservation&quot;], [&quot;Customized Tour Booking&quot;, &quot;services.html?s=customized-tour-booking&quot;], [&quot;Golf Tour&quot;, &quot;services.html?s=golf-tour&quot;], [&quot;Team Building / Company Outing&quot;, &quot;services.html?s=team-building-company-outing&quot;], [&quot;Additional Services&quot;, &quot;services.html?s=additional-services&quot;]]"></div></div>
+    <a href="media.html">Media</a>
+    <a href="contact.html">Contact Us</a>
+  </nav>
+  <a class="call" href="tel:09999954234"><i class="fa-solid fa-phone-volume"></i><span><small>To More Inquiry</small><b>0999 995 4234</b></span></a>
+  <button id="burger" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+</header>
+
+<section class="hero" id="hero">
+  <div class="slides"></div>
+  <div class="hero-text">
+    <span class="badge"><i class="fa-solid fa-location-dot"></i> PHILIPPINES</span>
+    <h1></h1>
+    <p></p>
+    <a class="btn" href="#tours">Book A Trip</a>
+  </div>
+  <button class="arrow prev" aria-label="Previous"><i class="fa-solid fa-arrow-left"></i></button>
+  <button class="arrow next" aria-label="Next"><i class="fa-solid fa-arrow-right"></i></button>
+  <div class="search">
+    <div class="tabs"><button class="on" data-t="tour"><i class="fa-solid fa-plane-departure"></i> Tour</button><button data-t="visa"><i class="fa-solid fa-passport"></i> Visa</button></div>
+    <form class="fields" id="sf" onsubmit="return false">
+      <label><i class="fa-solid fa-location-dot"></i><span>Destination<select><option>Select Destination</option><option>Philippines</option><option>Japan</option><option>Korea</option><option>Vietnam</option><option>Thailand</option></select></span></label>
+      <label><i class="fa-solid fa-suitcase-rolling"></i><span>Tour Type<select><option>Select Tour Type</option><option>Adventure Tours</option><option>Cultural Tours</option><option>Group Tour</option><option>Luxury Tour</option></select></span></label>
+      <label><i class="fa-regular fa-clock"></i><span>When<select><option>Select Month</option><option>January</option><option>February</option><option>March</option><option>April</option><option>May</option><option>June</option></select></span></label>
+      <label><i class="fa-solid fa-suitcase-rolling"></i><span>Tour Duration<select><option>Select Duration</option><option>1 Day Tour</option><option>2 Night / 3 Days</option><option>3 Night / 4 Days</option></select></span></label>
+      <button class="go">Search</button>
+    </form>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="about-text reveal">
+    <span class="script">About Us</span>
+    <h2>Who We Are</h2>
+    <p>MYTRIPS TRAVEL AND TOURS, founded in 2015, is a premier travel agency committed to delivering exceptional travel experiences. Specializing in both inbound and outbound travel, we offer personalized itineraries, competitive fares, and exclusive promotions. Our experienced team is passionate about showcasing the beauty of the Philippines while offering unparalleled adventures around the world. With strong industry connections, we ensure our clients enjoy seamless travel planning and unforgettable journeys. At MYTRIPS TRAVEL AND TOURS, your satisfaction is our priority, making us the trusted choice for all your travel needs.</p>
+    <div class="about-foot"><a class="btn" href="about.html">More About</a>
+      <div class="cust"><i class="fa-solid fa-users"></i><div><b><span class="count" data-to="18000">0</span>+</b><small>Customers</small></div></div></div>
+  </div>
+  <div class="about-imgs reveal"><i></i><i></i><i></i><i></i></div>
+</section>
+
+<section class="sec" id="tours">
+  <h2 class="title reveal">Domestic Tour Packages</h2>
+  <div class="grid cards" id="dom"></div>
+</section>
+
+<section class="sec" id="intl">
+  <h2 class="title reveal">International Tour Packages</h2>
+  <p class="sub reveal">Etiam ac tortor id purus commodo vulputate. Vestibulum porttitor erat felis and sed vehicula tortor malesuada gravida. Mauris volutpat enim quis.</p>
+  <div class="grid cards" id="int"></div>
+</section>
+
+<section class="sec" id="spots">
+  <div class="center reveal"><span class="script">Journey to the</span><h2>Desired Vacation Spots</h2></div>
+  <div class="spots" id="spotsGrid"></div>
+</section>
+
+<section class="services" id="services">
+  <div class="svc-text reveal">
+    <span class="script">Our Services</span>
+    <h2>What we do</h2>
+    <p>We offer flight booking, customized tour packages, hotel booking, visa assistance, and passport assistance to make travel planning easy and hassle-free, ensuring a seamless experience for both business and leisure travelers.</p>
+    <ul><li>Flight Booking</li><li>Tour Packages</li><li>Hotel Booking</li><li>Visa Assistance</li><li>Passport Assistance</li><li>Team Building</li><li>Van &amp; Bus Rental</li><li>Golf Tour</li></ul>
+    <div class="pager"><b>1</b> / <small>1</small></div>
+  </div>
+  <div class="svc-img"></div>
+</section>
+
+<section class="sec" id="why">
+  <div class="center reveal"><span class="script">Our Success</span><h2>Why Choose Us</h2></div>
+  <div class="grid why" id="whyGrid"></div>
+</section>
+
+<section class="visa" id="visa">
+  <div class="visa-head reveal"><div><span class="script">Visa Services</span><h2>Visa Processing</h2></div><a class="btn amber" href="#">View All Destination</a></div>
+  <div class="grid cards" id="visaGrid"></div>
+</section>
+
+<section class="reviews" id="reviews">
+  <div class="center reveal"><span class="script">Testimonial</span><h2>Reviews from Clients</h2></div>
+  <div class="rv-wrap">
+    <button class="rv-arrow" data-d="-1"><i class="fa-solid fa-chevron-left"></i></button>
+    <div class="rv-track" id="rv"></div>
+    <button class="rv-arrow" data-d="1"><i class="fa-solid fa-chevron-right"></i></button>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="f-grid">
+    <div><img class="f-logo" src="https://mytripstravelandtours.com/wp-content/uploads/2024/09/cropped-mttt-logo.png" alt="MyTrips"><a class="btn" href="#tours">Book A Tour</a><h4>We Are Here</h4><h4>Payment Partner</h4><div class="pay"><i>VISA</i><i>stripe</i><i>PayPal</i><i>Woo</i><i>Skrill</i></div></div>
+    <div><h3>Quick Link</h3><a href="#about">About Us</a><a href="#spots">Destinations</a><a href="#tours">Tour Package</a><a href="#tours">Domestic Tours</a><a href="#intl">International Tours</a><a href="#">Private Tour</a><a href="#">Group Tour</a><a href="contact.html">Contact Us</a></div>
+    <div><h3><i class="fa-solid fa-phone"></i> Call Now</h3><p>0999 995 4234</p><p>0945 263 5596</p><p>0947 492 0391</p>
+      <h3 class="mt"><i class="fa-solid fa-location-dot"></i> Batangas Branch</h3><p>2nd Floor The Lifestyle Strip National Highway San Antonio, Santo Tomas, Batangas, Philippines, 4234 (Beside Southbox and upper floor of China Savings Bank)</p></div>
+    <div><h3><i class="fa-solid fa-paper-plane"></i> Send Mail</h3><p>info@mytripstravelandtours.com</p><p>bookings@mytripstravelandtours.com</p><p>visa@mytripstravelandtours.com</p>
+      <h3 class="mt"><i class="fa-solid fa-location-dot"></i> Laoag Branch</h3><p>Brgy 12 15 General Luna Avenue along Bacarra Rd, Laoag City, Ilocos Norte</p></div>
+  </div>
+  <div class="f-bar"><div class="soc"><a href="#"><i class="fa-brands fa-facebook-f"></i></a><a href="#"><i class="fa-brands fa-instagram"></i></a><a href="#"><i class="fa-brands fa-youtube"></i></a><a href="#"><i class="fa-brands fa-linkedin-in"></i></a><a href="#"><i class="fa-brands fa-tiktok"></i></a></div>
+    <span>©Copyright 2024 MYTRIPS Travel and Tours</span></div>
+</footer>
+
+<script src="script.js"></script>
+<script src="tours-data.js"></script>
+<script src="visa-data.js"></script>
+<script src="menu.js"></script>
+</body>
+</html>

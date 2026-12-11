@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tour Package – MyTrips and Travel Tours</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Kaushan+Script&family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="about.css">
+<link rel="stylesheet" href="tour.css">
+</head>
+<body>
+
+<div class="topbar">
+  <a href="mailto:info@mytripstravelandtours.com"><i class="fa-solid fa-paper-plane"></i> info@mytripstravelandtours.com</a>
+  <span>EXPLORE, EXPERIENCE AND ENJOY! <a href="contact.html">Book Your Tour</a></span>
+  <div class="soc"><a href="#"><i class="fa-brands fa-facebook-f"></i></a><a href="#"><i class="fa-brands fa-youtube"></i></a><a href="#"><i class="fa-brands fa-linkedin-in"></i></a><a href="#"><i class="fa-brands fa-instagram"></i></a></div>
+</div>
+
+<header id="header">
+  <a class="logo" href="index.html"><img src="https://mytripstravelandtours.com/wp-content/uploads/2024/09/cropped-mttt-logo.png" alt="MyTrips Travel and Tours"></a>
+  <nav id="nav">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <div class="dd mega"><a class="active" href="index.html#tours">Tour Services+</a><div class="mm" data-groups="dom:Domestic Tours,int:International Tours"></div></div>
+    <div class="dd mega"><a href="index.html#spots">Group Departures+</a><div class="mm" data-groups="gi:International,gl:Local"></div></div>
+    <div class="dd mega"><a href="index.html#visa">Other Services+</a><div class="mm" data-groups="visa:Visa" data-links="[[&quot;Van &amp; Bus Rental&quot;, &quot;services.html?s=van-bus-rental&quot;], [&quot;Passport Assistance&quot;, &quot;services.html?s=passport-assistance&quot;], [&quot;Hotel Booking&quot;, &quot;services.html?s=hotel-booking&quot;], [&quot;Airline Ticketing Reservation&quot;, &quot;services.html?s=airline-ticketing-reservation&quot;], [&quot;Customized Tour Booking&quot;, &quot;services.html?s=customized-tour-booking&quot;], [&quot;Golf Tour&quot;, &quot;services.html?s=golf-tour&quot;], [&quot;Team Building / Company Outing&quot;, &quot;services.html?s=team-building-company-outing&quot;], [&quot;Additional Services&quot;, &quot;services.html?s=additional-services&quot;]]"></div></div>
+    <a href="media.html">Media</a>
+    <a href="contact.html">Contact Us</a>
+  </nav>
+  <a class="call" href="tel:09999954234"><i class="fa-solid fa-phone-volume"></i><span><small>To More Inquiry</small><b>0999 995 4234</b></span></a>
+  <button id="burger" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+</header>
+
+<div class="crumb"><div><a href="index.html">Home</a> <i class="fa-solid fa-arrow-right-long"></i> <span id="crumb">Tour Package</span></div></div>
+
+<main class="t-wrap" id="main">
+  <div class="gal reveal" id="gal"></div>
+
+  <div class="t-grid">
+    <article class="t-body">
+      <h1 id="tTitle"></h1>
+      <div class="t-price"><b id="tPrice"></b><span>/</span><small>Person</small></div>
+      <div class="t-meta" id="tMeta"></div>
+      <p class="t-intro" id="tIntro"></p>
+
+      <h3>Included and Excluded</h3>
+      <div class="inex"><ul id="inc" class="yes"></ul><ul id="exc" class="no"></ul></div>
+
+      <h3>Highlights of the Tour</h3>
+      <ul class="hl" id="hl"></ul>
+
+      <h3>Itinerary</h3>
+      <div class="itin" id="itin"></div>
+    </article>
+
+    <aside class="book" id="book">
+      <h3>Book Your Tour</h3>
+      <p class="sm">Reserve your ideal trip early for a hassle-free trip; secure comfort and convenience!</p>
+      <div class="bt"><button class="on" data-p="p1">Online Booking</button><button data-p="p2">Inquiry Form</button></div>
+
+      <div class="panel on" id="p1">
+        <label class="bl">Select Booking Date:</label>
+        <div class="fld"><input type="date" id="bDate"></div>
+        <div class="fld"><select id="bTz"><option>Asia/Manila (GMT+08:00)</option><option>Asia/Singapore (GMT+08:00)</option><option>Asia/Tokyo (GMT+09:00)</option></select></div>
+        <div class="fld"><select id="bTime"></select></div>
+        <div class="ctr"><span>Adult</span><div><button data-c="a" data-d="-1" type="button"><i class="fa-solid fa-minus"></i></button><b id="nA">01</b><button data-c="a" data-d="1" type="button"><i class="fa-solid fa-plus"></i></button></div></div>
+        <div class="ctr"><span>Children</span><div><button data-c="c" data-d="-1" type="button"><i class="fa-solid fa-minus"></i></button><b id="nC">00</b><button data-c="c" data-d="1" type="button"><i class="fa-solid fa-plus"></i></button></div></div>
+        <div class="sum" id="sum"></div>
+        <div class="tot">Total Price: <b id="tot"></b></div>
+        <button class="btn wide" id="bookNow">Book Now</button>
+      </div>
+
+      <form class="panel" id="p2" novalidate>
+        <div class="fld"><input id="qn" placeholder="Your name*"></div>
+        <div class="fld"><input id="qp" type="tel" placeholder="Phone number*"></div>
+        <div class="fld"><input id="qe" type="email" placeholder="Email*"></div>
+        <div class="fld"><textarea id="qm" rows="5" placeholder="Your message / questions"></textarea></div>
+        <button class="btn wide" type="submit">Send Inquiry</button>
+      </form>
+      <p class="note" id="note"></p>
+    </aside>
+  </div>
+</main>
+
+<footer id="contact">
+  <div class="f-grid">
+    <div><img class="f-logo" src="https://mytripstravelandtours.com/wp-content/uploads/2024/09/cropped-mttt-logo.png" alt="MyTrips"><a class="btn" href="index.html#tours">Book A Tour</a><h4>We Are Here</h4><h4>Payment Partner</h4><div class="pay"><i>VISA</i><i>stripe</i><i>PayPal</i><i>Woo</i><i>Skrill</i></div></div>
+    <div><h3>Quick Link</h3><a href="about.html">About Us</a><a href="index.html#spots">Destinations</a><a href="index.html#tours">Tour Package</a><a href="index.html#tours">Domestic Tours</a><a href="index.html#intl">International Tours</a><a href="#">Private Tour</a><a href="#">Group Tour</a><a href="contact.html">Contact Us</a></div>
+    <div><h3><i class="fa-solid fa-phone"></i> Call Now</h3><p>0999 995 4234</p><p>0945 263 5596</p><p>0947 492 0391</p>
+      <h3 class="mt"><i class="fa-solid fa-location-dot"></i> Batangas Branch</h3><p>2nd Floor The Lifestyle Strip National Highway San Antonio, Santo Tomas, Batangas, Philippines, 4234 (Beside Southbox and upper floor of China Savings Bank)</p></div>
+    <div><h3><i class="fa-solid fa-paper-plane"></i> Send Mail</h3><p>info@mytripstravelandtours.com</p><p>bookings@mytripstravelandtours.com</p><p>visa@mytripstravelandtours.com</p>
+      <h3 class="mt"><i class="fa-solid fa-location-dot"></i> Laoag Branch</h3><p>Brgy 12 15 General Luna Avenue along Bacarra Rd, Laoag City, Ilocos Norte</p></div>
+  </div>
+  <div class="f-bar"><div class="soc"><a href="#"><i class="fa-brands fa-facebook-f"></i></a><a href="#"><i class="fa-brands fa-instagram"></i></a><a href="#"><i class="fa-brands fa-youtube"></i></a><a href="#"><i class="fa-brands fa-linkedin-in"></i></a><a href="#"><i class="fa-brands fa-tiktok"></i></a></div>
+    <span>©Copyright 2024 MYTRIPS Travel and Tours</span></div>
+</footer>
+
+<script src="tours-data.js"></script>
+<script src="tour.js"></script>
+<script src="visa-data.js"></script>
+<script src="menu.js"></script>
+</body>
+</html>

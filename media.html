@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Media – MyTrips and Travel Tours</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Kaushan+Script&family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="about.css">
+<link rel="stylesheet" href="media.css">
+</head>
+<body>
+
+<div class="topbar">
+  <a href="mailto:info@mytripstravelandtours.com"><i class="fa-solid fa-paper-plane"></i> info@mytripstravelandtours.com</a>
+  <span>EXPLORE, EXPERIENCE AND ENJOY! <a href="index.html#tours">Book Your Tour</a></span>
+  <div class="soc"><a href="#"><i class="fa-brands fa-facebook-f"></i></a><a href="#"><i class="fa-brands fa-youtube"></i></a><a href="#"><i class="fa-brands fa-linkedin-in"></i></a><a href="#"><i class="fa-brands fa-instagram"></i></a></div>
+</div>
+
+<header id="header">
+  <a class="logo" href="index.html"><img src="https://mytripstravelandtours.com/wp-content/uploads/2024/09/cropped-mttt-logo.png" alt="MyTrips Travel and Tours"></a>
+  <nav id="nav">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <div class="dd mega"><a href="index.html#tours">Tour Services+</a><div class="mm" data-groups="dom:Domestic Tours,int:International Tours"></div></div>
+    <div class="dd mega"><a href="index.html#spots">Group Departures+</a><div class="mm" data-groups="gi:International,gl:Local"></div></div>
+    <div class="dd mega"><a href="index.html#visa">Other Services+</a><div class="mm" data-groups="visa:Visa" data-links="[[&quot;Van &amp; Bus Rental&quot;, &quot;services.html?s=van-bus-rental&quot;], [&quot;Passport Assistance&quot;, &quot;services.html?s=passport-assistance&quot;], [&quot;Hotel Booking&quot;, &quot;services.html?s=hotel-booking&quot;], [&quot;Airline Ticketing Reservation&quot;, &quot;services.html?s=airline-ticketing-reservation&quot;], [&quot;Customized Tour Booking&quot;, &quot;services.html?s=customized-tour-booking&quot;], [&quot;Golf Tour&quot;, &quot;services.html?s=golf-tour&quot;], [&quot;Team Building / Company Outing&quot;, &quot;services.html?s=team-building-company-outing&quot;], [&quot;Additional Services&quot;, &quot;services.html?s=additional-services&quot;]]"></div></div>
+    <a class="active" href="media.html">Media</a>
+    <a href="contact.html">Contact Us</a>
+  </nav>
+  <a class="call" href="tel:09999954234"><i class="fa-solid fa-phone-volume"></i><span><small>To More Inquiry</small><b>0999 995 4234</b></span></a>
+  <button id="burger" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+</header>
+
+<div class="crumb"><div><a href="index.html">Home</a> <i class="fa-solid fa-arrow-right-long"></i> <span>Media</span></div></div>
+
+<section class="m-hero">
+  <div class="center reveal"><span class="script">Seen around the world</span><h2>Our Media Room</h2>
+    <p>Trade fairs, awards and destination films from the MyTrips team.</p></div>
+  <div class="m-stats">
+    <div><b class="count" data-to="12">0</b><small>Expos in gallery</small></div>
+    <div><b class="count" data-to="2">0</b><small>Awards</small></div>
+    <div><b class="count" data-to="9">0</b><small>Destination films</small></div>
+  </div>
+  <div class="marquee"><div><span>PHITEX</span><span>WTE MIAMI</span><span>TOURISM EXPO JAPAN</span><span>ITB ASIA</span><span>WTM LONDON</span><span>PATA TRAVEL MART</span><span>ITE HONG KONG</span><span>ITB BERLIN</span><span>PHITEX</span><span>WTE MIAMI</span><span>TOURISM EXPO JAPAN</span><span>ITB ASIA</span><span>WTM LONDON</span><span>PATA TRAVEL MART</span><span>ITE HONG KONG</span><span>ITB BERLIN</span></div></div>
+</section>
+
+<section class="sec">
+  <div class="center reveal"><span class="script">Future Engagement</span><h2>Upcoming Event</h2></div>
+  <div class="next-ev reveal" id="nextEv"></div>
+  <div class="ev-wrap">
+    <div class="poster reveal"><img src="images/upcoming-poster.jpg" alt="Upcoming events poster" onerror="this.parentElement.remove()"></div>
+    <ol class="timeline" id="timeline"></ol>
+  </div>
+</section>
+
+<section class="sec awards">
+  <div class="center reveal"><span class="script">Our Success Stories</span><h2>Awards</h2></div>
+  <div class="aw-grid" id="awards"></div>
+</section>
+
+<section class="sec">
+  <div class="center reveal"><span class="script">Our Success Stories</span><h2>Events &amp; Media</h2></div>
+  <div class="chips" id="chips"><button class="on" data-f="all">All</button><button data-f="ph">Philippines</button><button data-f="asia">Asia</button><button data-f="world">Worldwide</button></div>
+  <div class="gallery" id="gallery"></div>
+</section>
+
+<section class="sec vids">
+  <div class="center reveal"><span class="script">Intro</span><h2>Videos</h2></div>
+  <div class="grid cards" id="vids"></div>
+  <p class="center more reveal"><a class="btn" target="_blank" rel="noopener" href="https://www.youtube.com/channel/UCbKnOrd-qKfUw8gD0AgP_Hg"><i class="fa-brands fa-youtube"></i> More on our YouTube channel</a></p>
+</section>
+
+<div class="lb" id="lb"><button class="lb-x" aria-label="Close"><i class="fa-solid fa-xmark"></i></button><button class="lb-a" data-d="-1"><i class="fa-solid fa-chevron-left"></i></button><div class="lb-box" id="lbBox"></div><button class="lb-a r" data-d="1"><i class="fa-solid fa-chevron-right"></i></button></div>
+
+<footer id="contact">
+  <div class="f-grid">
+    <div><img class="f-logo" src="https://mytripstravelandtours.com/wp-content/uploads/2024/09/cropped-mttt-logo.png" alt="MyTrips"><a class="btn" href="index.html#tours">Book A Tour</a><h4>We Are Here</h4><h4>Payment Partner</h4><div class="pay"><i>VISA</i><i>stripe</i><i>PayPal</i><i>Woo</i><i>Skrill</i></div></div>
+    <div><h3>Quick Link</h3><a href="about.html">About Us</a><a href="index.html#spots">Destinations</a><a href="index.html#tours">Tour Package</a><a href="index.html#tours">Domestic Tours</a><a href="index.html#intl">International Tours</a><a href="#">Private Tour</a><a href="#">Group Tour</a><a href="contact.html">Contact Us</a></div>
+    <div><h3><i class="fa-solid fa-phone"></i> Call Now</h3><p>0999 995 4234</p><p>0945 263 5596</p><p>0947 492 0391</p>
+      <h3 class="mt"><i class="fa-solid fa-location-dot"></i> Batangas Branch</h3><p>2nd Floor The Lifestyle Strip National Highway San Antonio, Santo Tomas, Batangas, Philippines, 4234 (Beside Southbox and upper floor of China Savings Bank)</p></div>
+    <div><h3><i class="fa-solid fa-paper-plane"></i> Send Mail</h3><p>info@mytripstravelandtours.com</p><p>bookings@mytripstravelandtours.com</p><p>visa@mytripstravelandtours.com</p>
+      <h3 class="mt"><i class="fa-solid fa-location-dot"></i> Laoag Branch</h3><p>Brgy 12 15 General Luna Avenue along Bacarra Rd, Laoag City, Ilocos Norte</p></div>
+  </div>
+  <div class="f-bar"><div class="soc"><a href="#"><i class="fa-brands fa-facebook-f"></i></a><a href="#"><i class="fa-brands fa-instagram"></i></a><a href="#"><i class="fa-brands fa-youtube"></i></a><a href="#"><i class="fa-brands fa-linkedin-in"></i></a><a href="#"><i class="fa-brands fa-tiktok"></i></a></div>
+    <span>©Copyright 2024 MYTRIPS Travel and Tours</span></div>
+</footer>
+
+<script src="media.js"></script>
+<script src="tours-data.js"></script>
+<script src="visa-data.js"></script>
+<script src="menu.js"></script>
+</body>
+</html>

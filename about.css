@@ -1,0 +1,74 @@
+/* About page – extends style.css */
+.crumb{background:#444;color:#fff;font:500 17px 'Rubik',sans-serif}
+.crumb div{max-width:1300px;margin:auto;padding:12px 8%}
+.crumb a{color:#7ccf55;transition:.3s}.crumb a:hover{color:#fff}
+.crumb i{margin:0 8px;font-size:14px}
+.tag{display:inline-block;font:400 20px 'Kaushan Script',cursive;color:var(--g);background:#d6ecc8;padding:2px 30px;clip-path:polygon(0 25%,4% 0,18% 12%,35% 0,55% 10%,75% 0,96% 8%,100% 40%,97% 75%,100% 100%,70% 92%,45% 100%,20% 90%,3% 100%,0 70%)}
+
+/* team */
+.team{padding-top:50px}
+.tm-track{display:flex;gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:50px;padding:6px 2px}
+.tm-track::-webkit-scrollbar{display:none}
+.tm{flex:0 0 calc((100% - 78px)/4);scroll-snap-align:start;border:1px solid #e6e6e6;border-radius:8px;overflow:hidden;background:#fff;text-align:center;transition:.4s}
+.tm:hover{transform:translateY(-10px);box-shadow:0 22px 44px rgba(0,0,0,.14)}
+.tm .top{height:300px;background:#fbf7dc;display:grid;place-items:center;position:relative;overflow:hidden}
+.tm .top::before{content:"";position:absolute;inset:0;opacity:.35;background:radial-gradient(circle at 20% 25%,#e8e2b0 2px,transparent 3px) 0 0/34px 34px,radial-gradient(circle at 70% 70%,#e8e2b0 2px,transparent 3px) 0 0/46px 46px}
+.tm .halo{position:relative;width:200px;height:200px;border-radius:50%;background:#fff;display:grid;place-items:center;transition:.5s}
+.tm:hover .halo{transform:scale(1.08)}
+.tm .ph{position:relative;width:160px;height:160px;border-radius:50%;border:3px solid var(--g);overflow:hidden;background:linear-gradient(135deg,#c9e6b8,#7ccf9a);display:grid;place-items:center;font:700 44px 'Rubik',sans-serif;color:#fff}
+.tm .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tm .info{padding:20px 14px 24px;min-height:128px}
+.tm h3{font-size:25px;font-weight:600;margin-bottom:4px}
+.tm p{font-size:15px;color:#777}
+.tm-nav{display:flex;justify-content:space-between;margin-top:36px}
+.tm-nav button{background:none;border:0;color:var(--g);font:500 15px 'Rubik',sans-serif;text-decoration:underline;cursor:pointer;transition:.3s}
+.tm-nav button:hover{color:var(--gd);letter-spacing:1px}
+.tm-nav i{text-decoration:none;margin:0 6px}
+
+.tm.in:hover{transform:translateY(-10px)!important}
+
+/* story */
+.story{display:grid;grid-template-columns:1.05fr 1fr;gap:50px;align-items:center;max-width:1300px;margin:30px auto 0;padding:60px 8%;position:relative}
+.story h2{margin:14px 0 24px;font-size:clamp(32px,4.4vw,52px)}
+.story-text p{font-size:18px;line-height:2}
+.story-img{position:relative}
+.blob{aspect-ratio:1.28;background:linear-gradient(135deg,#79c9a0,#2f9fc4);clip-path:polygon(2% 16%,10% 8%,22% 12%,40% 2%,60% 8%,82% 3%,96% 12%,98% 40%,100% 62%,97% 90%,80% 97%,60% 100%,38% 96%,18% 100%,4% 94%,0 70%,3% 45%);transition:.6s}
+.story-img:hover .blob{transform:scale(1.03) rotate(-1deg)}
+.blob img{width:100%;height:100%;object-fit:cover}
+.years{position:absolute;right:0;bottom:0;background:var(--g);color:#fff;display:flex;gap:10px;align-items:center;padding:12px 18px;border-radius:12px;font:600 17px/1.2 'Rubik',sans-serif;animation:float 3.5s ease-in-out infinite}
+.years b{font:700 46px 'Rubik',sans-serif}
+@keyframes float{50%{transform:translateY(-10px)}}
+.plane{position:absolute;top:-30px;right:20px;font-size:34px;color:#b9d9a6;transform:rotate(-30deg);animation:fly 6s ease-in-out infinite}
+@keyframes fly{50%{transform:translate(18px,-14px) rotate(-20deg)}}
+
+/* stats */
+.stats{max-width:1300px;margin:30px auto 0;padding:34px 8%;border-top:1px solid #e6e6e6;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.stat{display:flex;gap:14px;align-items:center;padding-right:30px}
+.stat i{font-size:34px;color:var(--g);width:62px;height:62px;display:grid;place-items:center;border-radius:50%;background:#eaf5e4;transition:.6s}
+.stat:hover i{transform:rotateY(360deg);background:var(--g);color:#fff}
+.stat b{font:600 29px 'Rubik',sans-serif;display:block;line-height:1.2}
+.stat small{font-size:17px}
+
+/* vision / mission */
+.vm{display:grid;grid-template-columns:1fr 1fr;gap:40px;max-width:1180px;margin:50px auto 30px;padding:0 4%}
+.vm .box{background:#f3f3f3;padding:34px 30px;text-align:center;transition:.4s}
+.vm .box:hover{background:#eaf5e4;transform:translateY(-8px)}
+.vm h2{font-size:clamp(30px,4vw,46px);margin-bottom:22px}
+.vm p{color:#666;font-size:16px;line-height:1.9}
+
+/* accreditations */
+.accr{max-width:1100px;margin:30px auto 60px;padding:0 6%;display:grid;grid-template-columns:1fr 1.4fr;gap:50px;text-align:center;align-items:start}
+.accr h3{font:700 30px 'Kaushan Script',serif;font-family:Georgia,serif;margin-bottom:20px}
+.seal{width:290px;height:290px;margin:auto;border-radius:50%;border:10px double #a78a3b;display:grid;place-items:center;color:#8a6f22;font:700 25px/1.3 Georgia,serif;transition:.6s}
+.seal:hover{transform:rotate(8deg) scale(1.05)}
+.seal small{font-size:15px;letter-spacing:3px}
+.logos{display:flex;flex-wrap:wrap;gap:18px 26px;justify-content:center}
+.logos b{min-width:130px;padding:34px 18px;font:800 30px 'Rubik',sans-serif;color:#2a5fa8;border:2px dashed #d8d8d8;border-radius:12px;transition:.4s}
+.logos b:hover{transform:translateY(-6px);border-color:var(--g);color:var(--g)}
+
+@media(max-width:1000px){
+ .tm{flex-basis:calc((100% - 26px)/2)}
+ .story,.vm,.accr{grid-template-columns:1fr}
+ .stats{justify-content:flex-start}
+}
+@media(max-width:620px){.tm{flex-basis:100%}.stat{flex:1 1 45%;padding-right:0}}

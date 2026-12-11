@@ -1,0 +1,213 @@
+:root{--g:#4f9d2d;--gd:#3f8523;--a:#fbb03b;--ink:#111;--bg:#f4efe9;--dark:#1b2118}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:'Jost',sans-serif;color:#222;line-height:1.9;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+h1,h2,h3,h4{font-family:'Rubik',sans-serif;color:var(--ink);line-height:1.2}
+h2{font-size:clamp(30px,4vw,46px);font-weight:700}
+.script{font-family:'Kaushan Script',cursive;color:var(--g);font-size:20px;display:block}
+.script::before{content:"➼ ";font-size:14px}
+.center{text-align:center}
+.btn{display:inline-block;background:var(--g);color:#fff;font:600 16px 'Rubik',sans-serif;padding:11px 34px;border:0;cursor:pointer;transition:.3s;position:relative;overflow:hidden}
+.btn:hover{background:var(--gd);transform:translateY(-3px);box-shadow:0 8px 18px rgba(79,157,45,.35)}
+.btn.amber{background:var(--a);color:#222}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 6%;height:78px;border-top:4px solid #bfe3e8;transition:.3s}
+header.stuck{box-shadow:0 6px 24px rgba(0,0,0,.1);height:70px}
+.logo img{height:68px;margin-top:-4px;transition:.3s}
+nav{display:flex;gap:26px;align-items:center}
+nav>a,.dd>a{font:500 15px 'Rubik',sans-serif;text-transform:uppercase;position:relative;padding:8px 0;display:block}
+nav>a::after,.dd>a::after{content:"";position:absolute;left:0;bottom:2px;height:2px;width:0;background:var(--g);transition:.3s}
+nav>a:hover::after,.dd:hover>a::after,nav a.active::after{width:100%}
+nav a.active,nav a:hover{color:var(--g)}
+.dd{position:relative}
+.dd ul{list-style:none;position:absolute;top:100%;left:0;min-width:210px;background:#fff;box-shadow:0 12px 30px rgba(0,0,0,.12);opacity:0;visibility:hidden;transform:translateY(14px);transition:.3s;border-top:3px solid var(--g)}
+.dd:hover ul{opacity:1;visibility:visible;transform:none}
+.dd li a{display:block;padding:8px 18px;font-size:15px;transition:.2s}
+.dd li a:hover{background:#f1f8ee;color:var(--g);padding-left:26px}
+.call{display:flex;gap:12px;align-items:center;font-family:'Rubik'}
+.call i{font-size:26px;color:var(--g)}
+.call span{border-left:1px solid #ddd;padding-left:10px;line-height:1.3}
+.call small{display:block;font-size:13px;font-weight:500}
+.call b{color:var(--g);font-size:18px}
+#burger{display:none;background:none;border:0;font-size:24px;cursor:pointer}
+
+/* hero */
+.hero{position:relative;margin:0 4% 70px;height:620px;border-radius:40px 40px 40px 40px;overflow:visible;color:#fff;text-align:center}
+.slides{position:absolute;inset:0;border-radius:40px;overflow:hidden}
+.slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transform:scale(1.12);transition:opacity 1.2s,transform 7s ease-out}
+.slide.on{opacity:1;transform:scale(1)}
+.slides::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.18)}
+.hero-text{position:absolute;inset:0 0 70px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;z-index:2;padding:0 20px}
+.hero-text>*{opacity:0;transform:translateY(30px)}
+.hero-text.in>*{animation:up .8s forwards}
+.hero-text.in>*:nth-child(2){animation-delay:.15s}.hero-text.in>*:nth-child(3){animation-delay:.3s}.hero-text.in>*:nth-child(4){animation-delay:.45s}
+@keyframes up{to{opacity:1;transform:none}}
+.badge{background:var(--a);padding:2px 38px;font:500 19px 'Rubik',sans-serif;clip-path:polygon(2% 10%,98% 0,100% 55%,96% 100%,3% 92%,0 50%)}
+.hero h1{color:#fff;font-size:clamp(34px,5.5vw,58px);font-weight:800;text-transform:uppercase;text-shadow:0 3px 14px rgba(0,0,0,.4);letter-spacing:1px}
+.hero p{font-size:21px;text-shadow:0 2px 8px rgba(0,0,0,.5)}
+.arrow{position:absolute;top:50%;z-index:3;width:46px;height:46px;border-radius:50%;border:1.5px solid #fff;background:transparent;color:#fff;cursor:pointer;transition:.3s;font-size:16px}
+.arrow:hover{background:#fff;color:var(--g);transform:scale(1.12)}
+.prev{left:70px}.next{right:70px}
+.search{position:absolute;left:0;right:0;bottom:-1px;z-index:4}
+.tabs{display:flex;justify-content:center;width:max-content;margin:0 auto}
+.tabs button{border:0;padding:12px 70px;font:600 17px 'Rubik',sans-serif;background:#f3f5e9;cursor:pointer;border-radius:12px 12px 0 0;transition:.3s;color:#222}
+.tabs button.on{background:var(--g);color:#fff}
+.fields{display:flex;background:#f3f5e9;border-radius:0 0 40px 40px;overflow:hidden;color:#222;text-align:left;box-shadow:0 20px 40px rgba(0,0,0,.12)}
+.fields label{flex:1;display:flex;gap:14px;align-items:center;padding:18px 26px;border-right:1px solid #ddd;transition:.3s;cursor:pointer}
+.fields label:hover{background:#eaf1dd}
+.fields label i{font-size:26px;color:var(--g)}
+.fields span{font-size:13px;color:#666;line-height:1.3;flex:1}
+.fields select{display:block;width:100%;border:0;background:transparent;font:600 16px 'Rubik',sans-serif;color:#222;outline:0;cursor:pointer;margin-top:4px}
+.go{width:165px;border:0;background:var(--g);color:#fff;font:600 19px 'Rubik',sans-serif;cursor:pointer;transition:.3s}
+.go:hover{background:var(--gd)}
+
+/* sections */
+.sec,.about{padding:60px 8%;max-width:1500px;margin:0 auto}
+.title{text-align:center;position:relative;margin-bottom:40px}
+.title::after{content:"";display:block;width:70px;height:4px;background:var(--a);margin:12px auto 0;border-radius:4px;transition:width .8s}
+.title.in::after{width:130px}
+.sub{text-align:center;max-width:720px;margin:-20px auto 40px;font-size:18px}
+.about{display:grid;grid-template-columns:1.05fr 1fr;gap:50px;align-items:center}
+.about-text p{margin:20px 0 34px;font-size:18px}
+.about-foot{display:flex;justify-content:space-between;align-items:center}
+.cust{display:flex;gap:12px;align-items:center;line-height:1.2}
+.cust i{font-size:30px;color:var(--g)}
+.cust b{font:600 19px 'Rubik';display:block}
+.cust small{font-size:15px}
+.about-imgs{display:grid;grid-template-columns:1.15fr 1fr;grid-template-rows:auto auto;gap:20px;align-items:start}
+.about-imgs i{display:block;border-radius:18px;background-size:cover;background-position:center;box-shadow:0 14px 30px rgba(0,0,0,.15);transition:.5s}
+.about-imgs i:hover{transform:scale(1.04) rotate(-1deg)}
+.about-imgs i:nth-child(1){height:290px;background-image:url(https://mytripstravelandtours.com/wp-content/uploads/2024/10/abt.jpg)}
+.about-imgs i:nth-child(2){height:210px;margin-top:34px;background:linear-gradient(135deg,#3a2f7d,#e06aa3)}
+.about-imgs i:nth-child(3){height:260px;background:linear-gradient(135deg,#f6b24a,#2f9fc4)}
+.about-imgs i:nth-child(4){height:335px;margin-top:-50px;background:linear-gradient(135deg,#3f8a49,#33b5c6)}
+.grid{display:grid;gap:30px}
+.cards{grid-template-columns:repeat(3,1fr)}
+.card{background:#fff;border:1px solid #eee;box-shadow:0 8px 26px rgba(0,0,0,.06);padding:16px;transition:.4s}
+.card:hover{transform:translateY(-10px);box-shadow:0 22px 44px rgba(0,0,0,.14)}
+.card .im{height:266px;overflow:hidden;background:#dfeee0}
+.card .im img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.card:hover .im img{transform:scale(1.12)}
+.meta{display:flex;justify-content:space-between;color:var(--g);font:500 14px 'Rubik';margin:14px 0 4px;text-transform:uppercase}
+.meta span:last-child{text-transform:none}
+.card h3{font-size:22px;font-weight:500;margin-bottom:14px}
+.foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #eee;margin:0 -16px -16px;padding:12px 16px}
+.foot small{display:block;font:500 14px 'Rubik'}
+.price{font:700 25px 'Rubik';color:var(--g);line-height:1.2}
+.price em{font:600 11px 'Rubik';color:#222;font-style:normal}
+.foot .btn{padding:9px 20px;font-size:15px}
+.foot .btn i{margin-left:6px;transition:.3s}
+.foot .btn:hover i{transform:translateX(5px)}
+.spots{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;margin-top:40px}
+.spot{position:relative;height:360px;border-radius:14px;overflow:hidden;grid-column:span 4;cursor:pointer}
+.spot.w{grid-column:span 5}.spot.n{grid-column:span 3}.spot.m{grid-column:span 4}
+.spot img{width:100%;height:100%;object-fit:cover;transition:.8s}
+.spot::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 50%,rgba(0,0,0,.6))}
+.spot:hover img{transform:scale(1.12)}
+.spot span{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:#fff;font:600 28px 'Rubik';z-index:2;transition:.4s}
+.spot:hover span{bottom:26px}
+.promo{background:linear-gradient(120deg,#fdf0d4,#fbf6e8 55%,#9ccb7e);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;border-radius:14px;grid-column:span 4;height:360px;padding:20px}
+.promo b{font:400 20px 'Kaushan Script';background:var(--a);color:#fff;padding:0 22px;transform:rotate(-3deg);animation:wob 3s infinite ease-in-out}
+@keyframes wob{50%{transform:rotate(3deg) scale(1.06)}}
+.promo h3{font-size:38px;font-weight:700}
+.services{display:grid;grid-template-columns:1fr 1fr;background:#f7f3ee;margin:40px 0}
+.svc-text{padding:70px 8%;max-width:760px;margin-left:auto}
+.svc-text p{margin:18px 0 26px;font-size:18px}
+.svc-text ul{list-style:none;display:flex;flex-wrap:wrap;gap:16px 26px;font:500 17px 'Rubik'}
+.svc-text li::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--g);margin-right:10px;animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(79,157,45,.2)}}
+.pager{margin-top:40px;font-size:30px;color:#666}.pager b{color:var(--g);font-weight:400}.pager small{color:var(--a);font-size:16px}
+.svc-img{background:url(https://mytripstravelandtours.com/wp-content/uploads/2024/02/gallery-01-1.webp) center/cover,linear-gradient(135deg,#2bb7a3,#3c7a9e);min-height:480px;animation:kb 14s infinite alternate ease-in-out}
+@keyframes kb{from{background-size:100%}to{background-size:112%}}
+.why{grid-template-columns:repeat(3,1fr);margin-top:40px}
+.why .w{display:flex;gap:18px;padding:20px;border:1px solid #eee;border-radius:6px;background:linear-gradient(120deg,#eaf5e4,#fff);transition:.4s;align-items:center}
+.why .w:nth-child(even){background:linear-gradient(120deg,#fdf1de,#fff)}
+.why .w:hover{transform:translateY(-8px);box-shadow:0 18px 36px rgba(0,0,0,.1)}
+.why .ic{flex:none;width:100px;height:100px;border-radius:50%;background:#d6ecd0;color:var(--g);display:grid;place-items:center;font-size:38px;transition:.6s}
+.why .w:nth-child(even) .ic{background:#fde4bf;color:var(--a)}
+.why .w:hover .ic{transform:rotateY(360deg)}
+.why h3{font-size:21px;font-weight:600;margin-bottom:4px}
+.why p{line-height:1.7}
+.visa{background:#eef1ee;padding:60px 8% 70px;margin-top:40px}
+.visa-head{display:flex;justify-content:space-between;align-items:center;max-width:1300px;margin:0 auto 40px}
+.visa .cards{max-width:1300px;margin:auto}
+.visa .card{padding:0}
+.visa .card .im{height:318px}
+.visa .body{padding:22px 26px;line-height:2.1}
+.visa .body h3{font-size:24px;margin-bottom:14px}
+.visa .body p{font-size:15px}.visa .body b{font-weight:600}
+.visa .foot{margin:0;padding:16px 26px;text-align:right}
+.visa .foot small{text-align:right}
+.reviews{background:#f3eee9;padding:70px 3%}
+.rv-wrap{display:flex;align-items:flex-start;gap:20px;max-width:1500px;margin:50px auto 0}
+.rv-track{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;flex:1;padding:6px 0 10px}
+.rv-track::-webkit-scrollbar{display:none}
+.rv{flex:0 0 calc((100% - 56px)/3);scroll-snap-align:start;text-align:center}
+.rv blockquote{background:#fff;padding:30px 34px;border-radius:6px;font-size:17px;line-height:2;position:relative;box-shadow:0 8px 24px rgba(0,0,0,.05);min-height:190px;transition:.4s}
+.rv:hover blockquote{transform:translateY(-6px)}
+.rv blockquote::after{content:"";position:absolute;left:50%;bottom:-14px;border:14px solid transparent;border-top-color:#fff;border-bottom:0;margin-left:-14px}
+.rv .au{display:flex;gap:12px;align-items:center;justify-content:center;margin-top:30px;font:600 22px 'Rubik'}
+.rv .au i{width:42px;height:42px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font:600 17px 'Rubik'}
+.rv-arrow{margin-top:200px;flex:none;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--g);background:transparent;color:var(--g);cursor:pointer;transition:.3s}
+.rv-arrow:hover{background:var(--g);color:#fff}
+footer{background:var(--dark);color:#d7dbd3;padding:40px 8% 0}
+.f-grid{display:grid;grid-template-columns:1.1fr .8fr 1.2fr 1.1fr;gap:34px;max-width:1300px;margin:auto}
+.f-logo{width:147px;background:#fff;padding:8px;margin-bottom:20px}
+footer h3,footer h4{color:#fff;font-size:21px;margin-bottom:12px}
+footer h4{margin-top:26px;font-size:20px}
+footer h3 i{color:var(--a);margin-right:6px}
+footer .mt{margin-top:22px}
+footer a:not(.btn){display:block;padding:5px 0;font-size:15px;transition:.3s}
+footer a:not(.btn):hover{color:var(--a);padding-left:8px}
+footer p{font-size:15px;line-height:1.9;margin-bottom:2px}
+.pay{display:flex;gap:10px}.pay i{background:#444;color:#fff;font:700 10px 'Rubik';padding:6px 8px;border-radius:4px;font-style:normal}
+.f-bar{max-width:1300px;margin:34px auto 0;border-top:1px solid #333;padding:20px 0;display:flex;justify-content:space-between;align-items:center;font-size:15px}
+.soc{display:flex;gap:12px}
+.soc a{width:26px;height:26px;border:1px solid #777;border-radius:50%;display:grid!important;place-items:center;padding:0!important;font-size:11px}
+.soc a:hover{background:var(--g);border-color:var(--g);color:#fff!important;transform:translateY(-4px)}
+
+/* scroll reveal */
+.reveal,.card,.spot,.promo,.why .w,.rv{opacity:0;transform:translateY(46px);transition:opacity .8s,transform .8s,box-shadow .4s}
+.in{opacity:1!important;transform:none!important}
+.card.in:hover{transform:translateY(-10px)!important}
+
+@media(max-width:1000px){
+ nav{position:fixed;top:78px;left:0;right:0;background:#fff;flex-direction:column;align-items:flex-start;padding:20px 6%;gap:6px;transform:translateY(-130%);transition:.4s;box-shadow:0 14px 24px rgba(0,0,0,.1);max-height:80vh;overflow:auto}
+ nav.open{transform:none}
+ .dd ul{position:static;opacity:1;visibility:visible;transform:none;box-shadow:none;border:0;padding-left:14px}
+ #burger{display:block}.call span small{display:none}
+ .hero{height:auto;min-height:560px;margin:0 3% 150px}
+ .fields{flex-wrap:wrap}.fields label{flex:1 1 50%}.go{width:100%;padding:16px}
+ .search{bottom:-130px}.tabs button{padding:12px 40px}
+ .prev{left:14px}.next{right:14px}
+ .about,.services{grid-template-columns:1fr}.svc-text{margin:0;max-width:none}
+ .cards,.why{grid-template-columns:1fr 1fr}
+ .spot,.spot.w,.spot.n,.spot.m,.promo{grid-column:span 6}
+ .rv{flex-basis:calc((100% - 28px)/2)}.f-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:620px){
+ .cards,.why{grid-template-columns:1fr}.fields label{flex-basis:100%}
+ .spot,.spot.w,.spot.n,.spot.m,.promo{grid-column:span 12}
+ .rv{flex-basis:100%}.f-grid{grid-template-columns:1fr}.call{display:none}
+ .visa-head,.f-bar{flex-direction:column;gap:14px;align-items:flex-start}
+ .about-foot{flex-direction:column;align-items:flex-start;gap:20px}
+}
+
+/* tour services mega menu (menu.js) */
+.mega .mm{position:absolute;top:100%;left:0;display:flex;background:#fff;box-shadow:0 14px 34px rgba(0,0,0,.14);opacity:0;visibility:hidden;transform:translateY(14px);transition:.3s;z-index:60;border-top:3px solid var(--g)}
+.mega:hover .mm{opacity:1;visibility:visible;transform:none}
+.mm-l{display:flex;flex-direction:column;min-width:230px;background:#fafafa;border-right:1px solid #eee}
+.mm-l button{display:flex;justify-content:space-between;align-items:center;border:0;background:transparent;padding:13px 18px;font:500 13px 'Rubik',sans-serif;letter-spacing:.5px;text-transform:uppercase;cursor:pointer;color:#222;border-bottom:1px solid #f0f0f0;transition:.25s;text-align:left}
+.mm-l button.on,.mm-l button:hover{color:var(--g);background:#fff}
+.mm-l button i{font-style:normal;color:var(--g)}
+.mm-r{display:block;column-count:2;column-gap:0;min-width:580px;padding:6px 10px}
+.mm-r a{display:block;break-inside:avoid;padding:10px 14px;font:500 13px 'Rubik',sans-serif;letter-spacing:.5px;text-transform:uppercase;border-bottom:1px solid #f4f4f4;transition:.25s;animation:mmin .35s both}
+.mm-r a:hover{color:var(--g);padding-left:22px;background:#f1f8ee}
+@keyframes mmin{from{opacity:0;transform:translateX(-8px)}}
+@media(max-width:1000px){.mega .mm{position:static;opacity:1;visibility:visible;transform:none;flex-direction:column;box-shadow:none;border:0;width:100%}.mm-r{min-width:0}}
+
+.mm-l a{display:block;padding:13px 18px;font:500 13px 'Rubik',sans-serif;letter-spacing:.5px;text-transform:uppercase;color:#222;border-bottom:1px solid #f0f0f0;transition:.25s}
+.mm-l a:hover{color:var(--g);background:#fff;padding-left:26px}
