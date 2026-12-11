@@ -12,6 +12,27 @@
 </head>
 <body>
 
+<div id="intro" aria-hidden="true">
+  <div class="in-bg"><i></i><i></i><i></i></div>
+  <div class="in-stage">
+    <svg class="in-ring" viewBox="0 0 200 200"><circle class="r1" cx="100" cy="100" r="92"/><circle class="r2" cx="100" cy="100" r="74"/></svg>
+    <div class="in-pin"><i class="fa-solid fa-location-dot"></i><span class="pulse"></span></div>
+    <div class="in-logo"><img src="https://mytripstravelandtours.com/wp-content/uploads/2024/09/cropped-mttt-logo.png" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><b class="in-word" style="display:none">MY<em>TRIPS</em></b></div>
+  </div>
+  <p class="in-tag"><span>Explore,</span><span>Experience</span><span>and Enjoy!</span></p>
+  <div class="in-bar"><i></i></div>
+  <button class="in-skip" type="button">Skip intro</button>
+</div>
+<script>
+(function(){var el=document.getElementById('intro'),h=document.documentElement;
+try{if(sessionStorage.getItem('mt-intro')||matchMedia('(prefers-reduced-motion:reduce)').matches){el.remove();return}sessionStorage.setItem('mt-intro','1')}catch(e){}
+h.classList.add('introing');
+var done=function(){h.classList.remove('introing');el.remove()};
+var t=setTimeout(done,4100);
+el.querySelector('.in-skip').addEventListener('click',function(){clearTimeout(t);el.classList.add('out');setTimeout(done,560)});
+})();
+</script>
+
 <header id="header">
   <a class="logo" href="#"><img src="https://mytripstravelandtours.com/wp-content/uploads/2024/09/cropped-mttt-logo.png" alt="MyTrips Travel and Tours"></a>
   <nav id="nav">

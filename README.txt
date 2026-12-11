@@ -42,3 +42,7 @@ DESIGN UPGRADE (new files)
                -> WhatsApp number is set at the top of fx.js (FX.cfg.wa = 639999954234). Change it if your WhatsApp number differs.
   service-data.js now also holds SERVICE_FORMS: the lead line, "include in your inquiry" list and form fields for each service.
   The Requirements block on a services page only shows when that service has its own content (Passport Assistance does).
+
+INTRO ANIMATION
+  index.html has an #intro block right after <body> (animated logo reveal, plays once per browser tab session).
+  Remove that block and the <script> under it to turn it off. Styles are at the bottom of polish.css.
