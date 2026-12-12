@@ -46,3 +46,9 @@ DESIGN UPGRADE (new files)
 INTRO ANIMATION
   index.html has an #intro block right after <body> (animated logo reveal, plays once per browser tab session).
   Remove that block and the <script> under it to turn it off. Styles are at the bottom of polish.css.
+
+SITE SEARCH
+  Magnifier button in the header (also in the floating contact menu). Shortcuts: Ctrl/Cmd+K or "/".
+  Searches all tours, visas, services and pages straight from tours-data.js, visa-data.js and service-data.js,
+  so anything you add there is searchable automatically. Extra page shortcuts: PAGES list at the bottom of polish.js.
+  Any page also accepts ?search=japan to open the search with a query.
