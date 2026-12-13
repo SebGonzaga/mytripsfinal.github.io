@@ -52,3 +52,11 @@ SITE SEARCH
   Searches all tours, visas, services and pages straight from tours-data.js, visa-data.js and service-data.js,
   so anything you add there is searchable automatically. Extra page shortcuts: PAGES list at the bottom of polish.js.
   Any page also accepts ?search=japan to open the search with a query.
+
+EXPLORE GLOBE (explore.html)
+  Spin/zoom globe, tap a country or glowing tour dot, or search any country / city / tour. The globe flies there, draws the
+  route from the visitor (or the Santo Tomas office) and shows distance, estimated flight time, scenery and your packages.
+  "Tripi" the green bird flies out of the header logo, guides the visitor and asks permission to use their location.
+  Files: explore.html, explore.css, explore.js, explore-data.js (tour coordinates + places), geolib.js (d3-geo), world-data.js (map outlines).
+  When you add a tour in tours-data.js, add its latitude/longitude to EX.tourXY in explore-data.js so it gets a dot on the globe.
+  The bird (SVG) is in explore.html; its colours/animations are in explore.css (.bird, .b-*).

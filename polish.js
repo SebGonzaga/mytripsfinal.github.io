@@ -35,7 +35,7 @@
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
   /* call-to-action band above the footer (not on home / contact) */
-  if (!home && file !== 'contact.html' && $('footer')) {
+  if (!home && file !== 'contact.html' && file !== 'explore.html' && $('footer')) {
     $('footer').insertAdjacentHTML('beforebegin', `
       <section class="cta-band">
         <div><span class="script">Ready when you are</span><h2>Tell us where you want to go</h2>
@@ -110,6 +110,7 @@
     add('Services', s.name, s.lead || 'Send us an inquiry', `services.html?s=${s.slug}`, s.icon, 'service inquiry booking'));
   const PAGES = [
     ['Home', 'Start here', 'index.html', 'fa-house', 'main homepage welcome'],
+    ['Explore the Globe', 'Spin the globe, search a place, see how far it is', 'explore.html', 'fa-earth-asia', 'globe map world destinations country near me distance km explore tripi bird'],
     ['About Us', 'Who we are, founded 2015, our team', 'about.html', 'fa-circle-info', 'company story team agency history'],
     ['Media', 'Events, awards, gallery and videos', 'media.html', 'fa-photo-film', 'photos videos awards events gallery'],
     ['Contact Us', 'Phone, email, branches and inquiry form', 'contact.html', 'fa-headset', 'phone number email address branch batangas laoag santo tomas ilocos map inquiry message call book'],

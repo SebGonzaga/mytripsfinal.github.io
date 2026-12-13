@@ -497,3 +497,10 @@ html,body{overflow-x:clip}
 .srch-ft kbd{display:inline-block;min-width:22px;text-align:center;border:1px solid #d3dfcb;border-bottom-width:2px;background:#fff;border-radius:6px;padding:0 6px;margin-right:4px;font:600 11.5px 'Rubik',sans-serif;color:#44503f}
 @media(max-width:620px){.srch{padding:0}.srch-box{max-height:100vh;height:100vh;border-radius:0}.srch-ft{display:none}.srch-top input{font-size:17px}.srch-btn{width:40px;height:40px}}
 @media(max-width:1000px){.srch-btn{margin-left:auto}}
+
+/* header stays on one line with the extra Explore link */
+header nav>a,header nav .dd>a{white-space:nowrap}
+header .call b,header .call small{white-space:nowrap}
+@media(max-width:1560px){header nav{gap:16px}header nav>a,header nav .dd>a{font-size:14px}header .call{gap:8px}}
+@media(max-width:1280px){header{padding:0 3%}header nav{gap:12px}header nav>a,header nav .dd>a{font-size:13px}header .call small{display:none}.nav-ex em{display:none}}
+@media(max-width:1130px) and (min-width:1001px){header .call{display:none}}

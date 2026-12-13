@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explore the Globe – MyTrips and Travel Tours</title>
+<meta name="description" content="Spin the globe, search a place and see how far it is from you, plus every MyTrips tour package for that destination.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Kaushan+Script&family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="about.css">
+<link rel="stylesheet" href="polish.css">
+<link rel="stylesheet" href="explore.css">
+</head>
+<body class="ex-page">
+
+<header id="header">
+  <a class="logo" href="index.html"><img src="https://mytripstravelandtours.com/wp-content/uploads/2024/09/cropped-mttt-logo.png" alt="MyTrips Travel and Tours"></a>
+  <nav id="nav">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <div class="dd mega"><a href="index.html#tours">Tour Services+</a><div class="mm" data-groups="dom:Domestic Tours,int:International Tours"></div></div>
+    <div class="dd mega"><a href="index.html#spots">Group Departures+</a><div class="mm" data-groups="gi:International,gl:Local"></div></div>
+    <div class="dd mega"><a href="index.html#visa">Other Services+</a><div class="mm" data-groups="visa:Visa" data-links="[[&quot;Van &amp; Bus Rental&quot;, &quot;services.html?s=van-bus-rental&quot;], [&quot;Passport Assistance&quot;, &quot;services.html?s=passport-assistance&quot;], [&quot;Hotel Booking&quot;, &quot;services.html?s=hotel-booking&quot;], [&quot;Airline Ticketing Reservation&quot;, &quot;services.html?s=airline-ticketing-reservation&quot;], [&quot;Customized Tour Booking&quot;, &quot;services.html?s=customized-tour-booking&quot;], [&quot;Golf Tour&quot;, &quot;services.html?s=golf-tour&quot;], [&quot;Team Building / Company Outing&quot;, &quot;services.html?s=team-building-company-outing&quot;], [&quot;Additional Services&quot;, &quot;services.html?s=additional-services&quot;]]"></div></div>
+    <a class="nav-ex active" href="explore.html"><i class="fa-solid fa-earth-asia"></i> Explore<em>New</em></a>
+    <a href="media.html">Media</a>
+    <a href="contact.html">Contact Us</a>
+  </nav>
+  <a class="call" href="tel:09999954234"><i class="fa-solid fa-phone-volume"></i><span><small>To More Inquiry</small><b>0999 995 4234</b></span></a>
+  <button id="burger" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+</header>
+
+<main class="ex" id="main">
+  <section class="ex-stage" id="stage" aria-label="Interactive globe">
+    <div class="ex-bg"><i></i><i></i><i></i></div>
+    <canvas id="globe" tabindex="0" aria-label="3D globe. Drag to spin, scroll to zoom, click a country. Use arrow keys to rotate."></canvas>
+
+    <div class="ex-top">
+      <div class="ex-search" id="exSearch">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input id="exq" type="search" placeholder="Search a country, city or tour… try “Japan”" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="exsug">
+        <button type="button" id="exClear" class="ex-x" aria-label="Clear" hidden><i class="fa-solid fa-xmark"></i></button>
+        <div class="ex-sug" id="exsug" role="listbox" hidden></div>
+      </div>
+      <div class="ex-chips" id="exChips"></div>
+    </div>
+
+    <div class="ex-ctl">
+      <button type="button" id="cLoc" title="Use my location" aria-label="Use my location"><i class="fa-solid fa-location-crosshairs"></i></button>
+      <button type="button" id="cIn" title="Zoom in" aria-label="Zoom in"><i class="fa-solid fa-plus"></i></button>
+      <button type="button" id="cOut" title="Zoom out" aria-label="Zoom out"><i class="fa-solid fa-minus"></i></button>
+      <button type="button" id="cSpin" class="on" title="Auto spin" aria-label="Toggle auto spin" aria-pressed="true"><i class="fa-solid fa-rotate"></i></button>
+      <button type="button" id="cHome" title="Reset view" aria-label="Reset view"><i class="fa-solid fa-house"></i></button>
+    </div>
+
+    <div class="ex-tip" id="exTip" hidden></div>
+    <div class="ex-km" id="exKm" hidden></div>
+    <div class="ex-legend"><span><i class="dot g"></i> Has MyTrips packages</span><span><i class="dot b"></i> <b id="lgYou">Our office</b></span><span class="ex-hint">Drag to spin · scroll or pinch to zoom · tap a country</span></div>
+  </section>
+
+  <aside class="ex-panel" id="panel" aria-live="polite"></aside>
+</main>
+
+<div class="tripi" id="tripi" aria-hidden="true">
+  <div class="tripi-fly" id="tfly"><div class="tripi-rot" id="trot"><div class="tripi-flip" id="tflip"><svg class="bird" viewBox="0 0 140 130" aria-hidden="true">
+  <defs>
+    <radialGradient id="bgBody" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="#9be36b"/><stop offset=".55" stop-color="#5fb83a"/><stop offset="1" stop-color="#3f8f27"/></radialGradient>
+    <linearGradient id="bgWing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4aa52f"/><stop offset="1" stop-color="#2f7a1e"/></linearGradient>
+  </defs>
+  <ellipse class="b-shadow" cx="70" cy="122" rx="30" ry="5" fill="rgba(0,0,0,.25)"/>
+  <g class="b-all">
+    <g class="b-tail"><path d="M98 82 Q124 76 132 56 Q120 62 104 64Z" fill="#337f1f"/><path d="M98 90 Q128 92 138 76 Q122 78 102 78Z" fill="#4aa52f"/></g>
+    <g class="b-feet" stroke="#f0a020" stroke-width="3.4" stroke-linecap="round" fill="none"><path d="M58 106v11M58 117l-6 3M58 117l1 4M58 117l6 3"/><path d="M82 106v11M82 117l-6 3M82 117l1 4M82 117l6 3"/></g>
+    <ellipse class="b-body" cx="70" cy="68" rx="42" ry="40" fill="url(#bgBody)"/>
+    <ellipse class="b-belly" cx="68" cy="84" rx="26" ry="22" fill="#e6f8cc"/>
+    <g class="b-tuft" fill="#4aa52f"><path d="M60 32q-5-15 6-19q3 11-1 19z"/><path d="M69 30q0-17 13-19q-2 13-9 19z"/><path d="M77 34q7-13 19-10q-7 11-15 13z"/></g>
+    <g class="b-wing b-wing-l"><path d="M36 64Q14 74 22 98Q40 94 48 78Z" fill="url(#bgWing)"/><path d="M28 86q6-2 12-8" stroke="#8be15f" stroke-width="2" fill="none" stroke-linecap="round" opacity=".7"/></g>
+    <g class="b-wing b-wing-r"><path d="M104 64Q126 74 118 98Q100 94 92 78Z" fill="url(#bgWing)"/><path d="M112 86q-6-2-12-8" stroke="#8be15f" stroke-width="2" fill="none" stroke-linecap="round" opacity=".7"/></g>
+    <g class="b-eye"><ellipse cx="54" cy="56" rx="11" ry="12" fill="#fff"/><g class="b-pupil"><circle cx="55" cy="58" r="6" fill="#1b2a1a"/><circle cx="57.4" cy="55.4" r="2.2" fill="#fff"/><circle cx="52.8" cy="60.6" r="1.1" fill="#fff" opacity=".8"/></g><ellipse class="b-lid" cx="54" cy="56" rx="11.6" ry="12.6" fill="#5fb83a"/></g>
+    <g class="b-eye"><ellipse cx="86" cy="56" rx="11" ry="12" fill="#fff"/><g class="b-pupil"><circle cx="85" cy="58" r="6" fill="#1b2a1a"/><circle cx="87.4" cy="55.4" r="2.2" fill="#fff"/><circle cx="82.8" cy="60.6" r="1.1" fill="#fff" opacity=".8"/></g><ellipse class="b-lid" cx="86" cy="56" rx="11.6" ry="12.6" fill="#5fb83a"/></g>
+    <circle cx="42" cy="72" r="5.5" fill="#ff8fa3" opacity=".5"/><circle cx="98" cy="72" r="5.5" fill="#ff8fa3" opacity=".5"/>
+    <g class="b-beak"><path d="M62 68Q70 61 78 68Q75 77 70 79Q65 77 62 68Z" fill="#fbb03b"/><path class="b-beak-lo" d="M64 73Q70 79 76 73Q74 83 70 84Q66 83 64 73Z" fill="#f09a1a"/></g>
+  </g>
+</svg></div></div><div class="tripi-bubble" id="tbub" hidden></div></div>
+</div>
+
+<footer id="contact">
+  <div class="f-grid">
+    <div><img class="f-logo" src="https://mytripstravelandtours.com/wp-content/uploads/2024/09/cropped-mttt-logo.png" alt="MyTrips"><a class="btn" href="index.html#tours">Book A Tour</a><h4>We Are Here</h4><h4>Payment Partner</h4><div class="pay"><i>VISA</i><i>stripe</i><i>PayPal</i><i>Woo</i><i>Skrill</i></div></div>
+    <div><h3>Quick Link</h3><a href="about.html">About Us</a><a href="index.html#spots">Destinations</a><a href="index.html#tours">Tour Package</a><a href="index.html#tours">Domestic Tours</a><a href="index.html#intl">International Tours</a><a href="#">Private Tour</a><a href="#">Group Tour</a><a href="contact.html">Contact Us</a></div>
+    <div><h3><i class="fa-solid fa-phone"></i> Call Now</h3><p>0999 995 4234</p><p>0945 263 5596</p><p>0947 492 0391</p>
+      <h3 class="mt"><i class="fa-solid fa-location-dot"></i> Batangas Branch</h3><p>2nd Floor The Lifestyle Strip National Highway San Antonio, Santo Tomas, Batangas, Philippines, 4234 (Beside Southbox and upper floor of China Savings Bank)</p></div>
+    <div><h3><i class="fa-solid fa-paper-plane"></i> Send Mail</h3><p>info@mytripstravelandtours.com</p><p>bookings@mytripstravelandtours.com</p><p>visa@mytripstravelandtours.com</p>
+      <h3 class="mt"><i class="fa-solid fa-location-dot"></i> Laoag Branch</h3><p>Brgy 12 15 General Luna Avenue along Bacarra Rd, Laoag City, Ilocos Norte</p></div>
+  </div>
+  <div class="f-bar"><div class="soc"><a href="#"><i class="fa-brands fa-facebook-f"></i></a><a href="#"><i class="fa-brands fa-instagram"></i></a><a href="#"><i class="fa-brands fa-youtube"></i></a><a href="#"><i class="fa-brands fa-linkedin-in"></i></a><a href="#"><i class="fa-brands fa-tiktok"></i></a></div>
+    <span>©Copyright 2024 MYTRIPS Travel and Tours</span></div>
+</footer>
+
+<script src="world-data.js"></script>
+<script src="geolib.js"></script>
+<script src="tours-data.js"></script>
+<script src="visa-data.js"></script>
+<script src="service-data.js"></script>
+<script src="explore-data.js"></script>
+<script src="menu.js"></script>
+<script src="explore.js"></script>
+<script src="polish.js"></script>
+</body>
+</html>
